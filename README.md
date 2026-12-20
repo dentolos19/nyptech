@@ -19,7 +19,8 @@ The site is a single animated landing page built with TanStack Start and served 
 ## Tech Stack
 
 - [TanStack Start](https://tanstack.com/start/latest) with [React](https://react.dev) for routing and server rendering.
-- [Cloudflare Workers](https://developers.cloudflare.com/workers/) with the `cf` CLI for hosting and deployment.
+- [Cloudflare Workers](https://developers.cloudflare.com/workers/) for hosting.
+- [Alchemy](https://alchemy.run) for declaring and deploying the Worker.
 - [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) with [Tailwind CSS](https://tailwindcss.com) for the interface.
 - [Motion](https://motion.dev) and [GSAP](https://gsap.com) for entrance and scroll-driven animations.
 - [Bun](https://bun.sh) for packages, linting, formatting, and type checking.
@@ -34,7 +35,7 @@ The site is a single animated landing page built with TanStack Start and served 
 
 ### Setup
 
-1. Run `just setup` to install packages and generate types.
+1. Run `just setup` to install packages and generate the route tree.
 
    ```sh
    just setup
@@ -52,7 +53,9 @@ The site is a single animated landing page built with TanStack Start and served 
 - [Product Specifications](PRODUCT.md)
 - [Design System](DESIGN.md)
 - [Documentation Guidelines](docs/README.md)
-- [Cloudflare Development](docs/guides/cloudflare.md)
+- [Local Development](docs/guides/development.md)
+- [Deployment](docs/guides/deployment.md)
+- [Security Checks](docs/guides/security-checks.md)
 
 ## License
 

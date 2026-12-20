@@ -4,24 +4,28 @@ NYPTech is the public website of NYP Technopreneurship, Nanyang Polytechnic's st
 
 ## Commands
 
-- `just setup`: Install dependencies and generate types.
-- `just install`: Install dependencies from the frozen lockfile and generate types.
-- `just start`: Start the development server on port 3000.
-- `just build`: Build the Worker and static assets.
-- `just check`: Lint, format, and type check.
-- `just deploy`: Build and deploy the Worker. Set `environment=production` to use `.env.production`.
+- `just setup`: Install packages and generate the route tree.
+- `just install`: Install packages from the frozen lockfile and generate the route tree.
+- `just start`: Run the app locally through `alchemy dev` on port 3000.
+- `just check`: Lint, format, and type check with Bun.
+- `just secure`: Scan for leaked secrets, vulnerable dependencies, unsafe workflows, and risky code. See [Security Checks](docs/guides/security-checks.md).
+- `just plan`: Preview what `just deploy` would create or change.
+- `just deploy`: Build and deploy the Worker with Alchemy. Set `environment=<name>` to deploy another stage.
+- `just destroy`: Delete every resource of a stage. Refuses to run without an explicit `environment`.
 
 ## Stack
 
-TanStack Start with React 19 on Cloudflare Workers through the `cf` CLI, with shadcn/ui on Base UI, Tailwind CSS 4, Motion, GSAP, and Bun.
+TanStack Start with React 19 on Cloudflare Workers, deployed with Alchemy, with shadcn/ui on Base UI, Tailwind CSS 4, Motion, GSAP, and Bun.
 
 ## Rules
 
-- When the app first reads an environment variable, restore the standard secrets-file deployment and supersede [0002](docs/decisions/0002-deploy-without-secrets-file.md).
+- Declare the Worker and any bindings in [`alchemy.run.ts`](alchemy.run.ts). The app has no secrets and no Infisical project; when it first needs one, add Infisical as in the conventions and supersede [0003](docs/decisions/0003-alchemy-deployment.md).
 
 ## Documentation
 
 - [Product Specifications](PRODUCT.md)
 - [Design System](DESIGN.md)
 - [Documentation Guidelines](docs/README.md)
-- [Cloudflare Development](docs/guides/cloudflare.md)
+- [Local Development](docs/guides/development.md)
+- [Deployment](docs/guides/deployment.md)
+- [Security Checks](docs/guides/security-checks.md)
