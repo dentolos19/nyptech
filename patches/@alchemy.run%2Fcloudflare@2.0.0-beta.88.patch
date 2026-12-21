@@ -1,0 +1,30 @@
+diff --git a/lib/Rum/Site.js b/lib/Rum/Site.js
+index 737705b97e69278a76973538e820761e2dfeac83..9bf737c48792f304934922c8502e02cb71a1efb8 100644
+--- a/lib/Rum/Site.js
++++ b/lib/Rum/Site.js
+@@ -182,7 +182,9 @@ export const SiteProvider = () => Provider.succeed(Site, {
+             enabled: news.enabled,
+             lite: news.lite,
+         });
+-        return toAttributes(updated, accountId);
++        // Patched: the update response omits `snippet`, which `read` returns, so re-read the site to save what drift sees.
++        const refreshed = yield* rum.getSiteInfo({ accountId, siteId: updated.siteTag ?? observed.siteTag ?? "" });
++        return toAttributes(refreshed, accountId);
+     }),
+     delete: Effect.fn(function* ({ output }) {
+         yield* rum
+diff --git a/src/Rum/Site.ts b/src/Rum/Site.ts
+index 81e05b2485f591abb4e02d4d1690135d4c2f9be2..46441a945a815524fa82bb738d8083528833832d 100644
+--- a/src/Rum/Site.ts
++++ b/src/Rum/Site.ts
+@@ -315,7 +315,9 @@ export const SiteProvider = () =>
+         enabled: news.enabled,
+         lite: news.lite,
+       });
+-      return toAttributes(updated, accountId);
++      // Patched: the update response omits `snippet`, which `read` returns, so re-read the site to save what drift sees.
++      const refreshed = yield* rum.getSiteInfo({ accountId, siteId: updated.siteTag ?? observed.siteTag ?? "" });
++      return toAttributes(refreshed, accountId);
+     }),
+ 
+     delete: Effect.fn(function* ({ output }) {

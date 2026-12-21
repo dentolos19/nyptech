@@ -37,7 +37,7 @@ The app has no secrets, so there is no Infisical project. Supply `ALCHEMY_PASSWO
 
 ## Automatic Deployment
 
-A push to `main` runs the [Alchemy Deployment workflow](../../.github/workflows/deploy.yml) after the [Quality Gate](../../.github/workflows/test.yml) passes. It uses the GitHub `Production` environment, sets the deployment credentials from repository secrets, and runs `just deploy --yes`, since a push to `main` approves the plan printed in the log. A manual run deploys the selected branch. A second push waits for the running deploy instead of cancelling it.
+A push to `main` runs the [Alchemy Deployment workflow](../../.github/workflows/deploy.yml) after the [Quality Gate](../../.github/workflows/test.yml) passes. It uses the GitHub `Production` environment, sets the deployment credentials from repository secrets, and runs `just deploy --yes --detect-drift`, since a push to `main` approves the plan printed in the log. Drift found before the deploy is repaired first, so stale saved state heals on the next deploy. See [0005](../decisions/0005-web-analytics-state-patch.md). A manual run deploys the selected branch. A second push waits for the running deploy instead of cancelling it.
 
 ## Drift Check
 
