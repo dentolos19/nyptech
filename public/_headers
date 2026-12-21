@@ -1,0 +1,8 @@
+# Vite fingerprints the files it emits to /assets, so their content never changes under the same name. The unhashed
+# images copied from public/assets keep the default revalidating headers.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

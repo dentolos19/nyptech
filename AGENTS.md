@@ -10,6 +10,7 @@ NYPTech is the public website of NYP Technopreneurship, Nanyang Polytechnic's st
 - `just check`: Lint, format, and type check with Bun.
 - `just secure`: Scan for leaked secrets, vulnerable dependencies, unsafe workflows, and risky code. See [Security Checks](docs/guides/security-checks.md).
 - `just plan`: Preview what `just deploy` would create or change.
+- `just drift`: Check the stage for changes made outside Alchemy. Exits with 2 when it finds drift and never repairs it.
 - `just deploy`: Build and deploy the Worker with Alchemy. Set `environment=<name>` to deploy another stage.
 - `just destroy`: Delete every resource of a stage. Refuses to run without an explicit `environment`.
 

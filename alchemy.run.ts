@@ -1,5 +1,6 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Alchemy from "alchemy";
+import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Secrets from "alchemy/Secrets";
 import { Stack } from "alchemy/Stack";
 import { passphraseEncryption } from "alchemy/State/PassphraseEncryption";
@@ -10,6 +11,10 @@ import * as Layer from "effect/Layer";
 const workerName = "nyptech";
 const productionStage = "production";
 const domain = "nyptech.club";
+// Security researchers reach the club at the address the site already publishes in `src/routes/index.tsx`.
+const securityContact = "mailto:nyptechnopreneurs@gmail.com";
+// RFC 9116 asks for an expiry of at most a year. Renew it with the first deploy after this date.
+const securityExpires = "2027-12-20T00:00:00Z";
 
 /**
  * Derives every resource name from `workerName`: the app Worker is `nyptech-app`. Every stage other than production
@@ -39,6 +44,7 @@ export const App = Cloudflare.Website.Vite(
       workersDev: !production,
       dev: { port: 3000 },
       observability: {
+        enabled: true,
         logs: { enabled: true, invocationLogs: true },
         traces: { enabled: true },
         issues: { enabled: true },
@@ -66,7 +72,23 @@ export default Alchemy.Stack(
           ),
   },
   Effect.gen(function* () {
-    const app = yield* App;
+    const { stage } = yield* Stack;
+    // Workers can hold Durable Object data, so production refuses a plan that would replace or delete the Worker.
+    const app = yield* App.pipe(RemovalPolicy.protect(stage === productionStage));
+
+    // The zone belongs to this app alone and is managed outside Alchemy, so the stack only reads it. Zone settings
+    // exist only for the production domain; other stages use `workers.dev`.
+    if (stage === productionStage) {
+      const zone = Cloudflare.Zone.Zone.lookup({ name: domain });
+      yield* Cloudflare.SecurityTxt.SecurityTxt("SecurityTxt", {
+        zoneId: zone.zoneId,
+        contact: [securityContact],
+        expires: securityExpires,
+      });
+      // Cookieless Web Analytics, injected at the edge. Visitors from the EU are skipped (`lite`).
+      yield* Cloudflare.Rum.Site("Analytics", { zoneTag: zone.zoneId, autoInstall: true, lite: true });
+    }
+
     return { url: app.url };
   }),
 );
