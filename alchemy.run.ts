@@ -85,8 +85,11 @@ export default Alchemy.Stack(
         contact: [securityContact],
         expires: securityExpires,
       });
-      // Cookieless Web Analytics, injected at the edge. Visitors from the EU are skipped (`lite`).
-      yield* Cloudflare.Rum.Site("Analytics", { zoneTag: zone.zoneId, autoInstall: true, lite: true });
+      // Cookieless Web Analytics, injected at the edge. Visitors from the EU are skipped (`lite`). The zone already had
+      // a dashboard-made site with these settings, so the stack adopts it instead of creating a duplicate.
+      yield* Cloudflare.Rum.Site("Analytics", { zoneTag: zone.zoneId, autoInstall: true, lite: true }).pipe(
+        Alchemy.AdoptPolicy.adopt(true),
+      );
     }
 
     return { url: app.url };

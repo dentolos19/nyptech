@@ -24,9 +24,9 @@ An audit of the Alchemy setup found that production Worker assets revalidated on
 
 ## Consequences
 
-- The deployment token needs extra zone permissions: `Zone: Zone: Read`, `Zone: Zone Settings: Edit`, `Account: Account Analytics: Edit`, and `Account: Web Analytics: Edit`. Until it has them, `just plan` and `just deploy` fail with `Forbidden: Authentication error`.
+- The deployment token needs `Zone: Zone: Read` and `Zone: Zone Settings: Edit` on the zone (security.txt) and `Account: Account Settings: Edit` (Web Analytics sites). Until it has them, `just plan` and `just deploy` fail with `Forbidden: Authentication error`.
 - `securityExpires` goes stale on 2027-12-20 and needs a yearly renewal.
-- An existing dashboard Web Analytics site for the zone must be removed first, or a duplicate is created.
+- The zone already had a dashboard-made Web Analytics site with the same settings, so the stack adopts it with `AdoptPolicy.adopt` instead of creating a duplicate.
 - To replace or delete the production Worker, deploy once without `RemovalPolicy.protect`.
 
 ### References
