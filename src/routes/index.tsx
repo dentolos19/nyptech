@@ -12,9 +12,9 @@ import {
   SketchFrame,
   SketchUnderline,
   Sparkle,
-} from "#/components/sketch.tsx";
-import { Accordion, AccordionItem } from "#/components/ui/accordion.tsx";
-import { cn } from "#/lib/utils.ts";
+} from "#/components/sketch";
+import { Accordion, AccordionItem } from "#/components/ui/accordion";
+import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/")({ component: Home });
 

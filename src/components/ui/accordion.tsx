@@ -2,7 +2,7 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { Plus } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 
-import { cn } from "#/lib/utils.ts";
+import { cn } from "#/lib/utils";
 
 function Accordion({ className, ...props }: Omit<ComponentProps<"div">, "defaultValue">) {
   return (

@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-import { cn } from "#/lib/utils.ts";
+import { cn } from "#/lib/utils";
 
 // ── Scroll reveal ────────────────────────────────────────────────────────────
 // Fade + rise as the element scrolls into view. Honors reduced-motion.
