@@ -1,20 +1,24 @@
 import { Link } from "@tanstack/react-router";
 
-import { Button } from "#/components/ui/button";
+import { buttonVariants } from "#/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "#/components/ui/empty";
 
 export default function NotFound() {
   return (
-    <div className={"flex size-full items-center justify-center"}>
+    <main className={"flex min-h-dvh items-center justify-center"}>
       <Empty>
         <EmptyHeader>
-          <EmptyTitle>Not Found</EmptyTitle>
-          <EmptyDescription>The resource you are looking for does not exist.</EmptyDescription>
+          <EmptyTitle>
+            <h1>Page Not Found</h1>
+          </EmptyTitle>
+          <EmptyDescription>The page you are looking for does not exist.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button render={<Link to={"/"} />}>Home</Button>
+          <Link to={"/"} className={buttonVariants({ size: "lg" })}>
+            Home
+          </Link>
         </EmptyContent>
       </Empty>
-    </div>
+    </main>
   );
 }
