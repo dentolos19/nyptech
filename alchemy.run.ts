@@ -1,6 +1,5 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Alchemy from "alchemy";
-import * as RemovalPolicy from "alchemy/RemovalPolicy";
 import * as Secrets from "alchemy/Secrets";
 import { Stack } from "alchemy/Stack";
 import { passphraseEncryption } from "alchemy/State/PassphraseEncryption";
@@ -26,6 +25,9 @@ const names = Effect.gen(function* () {
   const suffix = stage === productionStage ? "" : `-${stage.toLowerCase().replace(/[^a-z0-9-]+/g, "-")}`;
   return (resource?: string) => `${workerName}${resource ? `-${resource}` : ""}${suffix}`;
 });
+
+/** Workers can hold Durable Object data, so production refuses a plan that would replace or delete the Worker. */
+const protectProduction = Alchemy.RemovalPolicy.protect(Effect.map(Stack, ({ stage }) => stage === productionStage));
 
 export const App = Cloudflare.Website.Vite(
   "App",
@@ -73,8 +75,7 @@ export default Alchemy.Stack(
   },
   Effect.gen(function* () {
     const { stage } = yield* Stack;
-    // Workers can hold Durable Object data, so production refuses a plan that would replace or delete the Worker.
-    const app = yield* App.pipe(RemovalPolicy.protect(stage === productionStage));
+    const app = yield* App.pipe(protectProduction);
 
     // The zone belongs to this app alone and is managed outside Alchemy, so the stack only reads it. Zone settings
     // exist only for the production domain; other stages use `workers.dev`.
