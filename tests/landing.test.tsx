@@ -72,10 +72,32 @@ test("the server renders both layouts of the startups showcase", () => {
   ]);
 });
 
-test("the hero is visible without scripts", () => {
-  const hero = html.slice(html.indexOf('id="top"'), html.indexOf("<dl"));
+test("the hero, stats, and header background are visible without scripts", () => {
+  const hero = html.slice(html.indexOf('id="top"'), html.indexOf('id="program"'));
   expect(hero).toContain("Build the company");
+  expect(hero).toContain("Startups Launched");
   expect(hero).not.toMatch(/opacity:\s*0/);
+  const header = all("header")[0];
+  expect(header.attributes.get("class")).toContain("bg-background");
+});
+
+test("the initial pinned startup card is visible on server render", () => {
+  const startups = html.slice(html.indexOf('id="startups"'));
+  const article = startups.slice(startups.indexOf("<article"), startups.indexOf("</article>"));
+  expect(article).toContain("Virage");
+  expect(article).not.toMatch(/opacity:\s*0/);
+});
+
+test("the footer links to the interest form and email", () => {
+  const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
+  expect(footer).toContain("https://nyptech.fillout.com/t/gFof1XTvNrus");
+  expect(footer).toContain("mailto:nyptechnopreneurs@gmail.com");
+});
+
+test("the startup logo grid divides evenly on small and wide screens", () => {
+  const lists = all("ul").filter(({ attributes }) => attributes.get("class")?.includes("grid-cols-3"));
+  expect(lists.length).toBeGreaterThan(0);
+  for (const list of lists) expect(list.attributes.get("class")).toContain("sm:grid-cols-5");
 });
 
 test("the icons and link preview exist", async () => {

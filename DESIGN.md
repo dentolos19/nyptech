@@ -31,16 +31,16 @@
 - The navigation, sections, and footer share one content width, `max-w-6xl` inside `px-6`, so their edges line up.
 - Sections alternate between `background` and `muted`, and the page ends on a `brand-strong` band. Separate content with space, lines, and these backgrounds before reaching for another bordered card.
 - Below `md`, the navigation links and buttons move into a menu.
-- Calls to action use `CtaLink` with `primary` (`brand-strong` fill) and `secondary` (bordered white) variants, or `inverse` and `inverse-outline` on the `brand-strong` band. Registering interest is the primary action everywhere. Touch targets are at least 44px.
+- Calls to action use `CtaLink` with `primary` (`brand-strong` fill) and `secondary` (bordered white) variants, or `inverse` and `inverse-outline` on the `brand-strong` band. Registering interest is the primary action everywhere, including the footer. Touch targets are at least 44px on mobile.
 - Sections start with `SectionHeading`, a short sentence-case label above a serif heading.
-- [`Brand`](src/components/brand.tsx) shows the wordmark and club name, and `StartupLogo` shows a startup's logo in a bordered tile. Use its `cover` option only for logos with wide empty margins, because it crops. The favicon is the "T" of the wordmark.
+- [`Brand`](src/components/brand.tsx) shows the wordmark and club name, and `StartupLogo` shows a startup's logo in a bordered tile. Use `cover` only for logos with wide empty margins, because it crops, and `bleed` for full-bleed dark square logos. The favicon is the "T" of the wordmark.
 - The hero places startup logos around the headline like stickers on wide screens, and in a row on others. They are decoration there, so they are hidden from screen readers.
 - The error and not-found pages share [`StatusPage`](src/components/status-page.tsx).
-- Keyboard focus shows a `ring` outline on every control. The navigation links draw their sketch circle instead.
+- Keyboard focus shows a `ring` outline on every control. The navigation links draw their sketch underline instead.
 
 ## Motion
 
-- Each block enters once, through `Reveal`. The hero enters with CSS so that it shows before the scripts load.
+- Each block enters once, through `Reveal`. The hero and stats band enter with CSS so that they show before the scripts load. Under `@media (scripting: none)`, hidden Motion elements and un-drawn paths inside `<main>` stay visible.
 - The startups showcase sticks to the window with CSS, and Motion's `useScroll` only picks the startup to show. The `pinned` variant in [`src/styles.css`](src/styles.css) decides when there is room for it. The server renders both layouts so that the page keeps its height, or links such as `/#faq` land in the wrong place.
 - Respect reduced motion. The stylesheet shortens all animations and transitions under `prefers-reduced-motion`, and components check `useReducedMotion` before animating. Give Motion elements the same `initial` in both cases and shorten the `transition` instead, or the server and client markup differ.
 - The FAQ accordion animates its height with Base UI's exposed panel height.
