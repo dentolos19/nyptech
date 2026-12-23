@@ -24,10 +24,10 @@ const CONTACT_URL = "mailto:nyptechnopreneurs@gmail.com";
 const JOIN_URL = "https://nyptech.fillout.com/t/gFof1XTvNrus";
 
 const STATS = [
-  { value: "14+", label: "startups launched" },
-  { value: "20+", label: "mentors" },
-  { value: "$30K+", label: "funding support" },
-  { value: "2", label: "flagship events" },
+  { value: "14+", label: "Startups Launched" },
+  { value: "20+", label: "Mentors" },
+  { value: "$30K+", label: "Funding Support" },
+  { value: "2", label: "Flagship Events" },
 ];
 
 const PERSONAS = [
@@ -182,11 +182,12 @@ const SOCIALS = [
 type CtaVariant = "primary" | "secondary";
 
 const CTA_BASE =
-  "group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2";
+  "group inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const CTA_VARIANTS: Record<CtaVariant, string> = {
-  primary: "bg-brand text-white shadow-sm hover:bg-brand-strong hover:shadow-md focus-visible:outline-brand",
-  secondary: "border border-border bg-white text-foreground hover:bg-muted focus-visible:outline-brand",
+  primary:
+    "bg-brand-strong text-brand-foreground shadow-sm hover:brightness-90 hover:shadow-md focus-visible:outline-brand",
+  secondary: "border border-border bg-background text-foreground hover:bg-muted focus-visible:outline-brand",
 };
 
 function CtaLink({
@@ -219,7 +220,7 @@ function CtaLink({
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-brand uppercase">
+    <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-brand-strong uppercase">
       <Sparkle className="size-3.5" />
       {children}
     </span>
@@ -371,7 +372,7 @@ function NavLink({ href, label }: { href: string; label: string }) {
         onMouseLeave={() => setActive(false)}
         onFocus={() => setActive(true)}
         onBlur={() => setActive(false)}
-        className="relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
+        className="relative -m-2.5 p-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none"
       >
         {label}
       </a>
@@ -411,7 +412,7 @@ function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
-        scrolled ? "border-border/70 bg-white/80 shadow-sm backdrop-blur-md" : "border-transparent bg-transparent",
+        scrolled ? "border-border/70 bg-background/80 shadow-sm backdrop-blur-md" : "border-transparent bg-transparent",
       )}
     >
       <nav
@@ -420,7 +421,7 @@ function Navbar() {
           scrolled ? "h-14" : "h-16",
         )}
       >
-        <a href="#top" className="flex items-center gap-2.5">
+        <a href="#top" className="flex min-h-10 items-center gap-2.5">
           <img src="/icon2.jpeg" alt="" className="size-8 rounded-full" />
           <span className="text-[15px] font-semibold tracking-tight text-foreground">NYP Technopreneurship</span>
         </a>
@@ -432,7 +433,7 @@ function Navbar() {
         </div>
 
         <CtaLink href={CONTACT_URL} variant="primary" className="px-4 py-2 text-[13px]">
-          Get in touch
+          Get in Touch
         </CtaLink>
       </nav>
     </header>
@@ -450,16 +451,16 @@ function Hero() {
   });
 
   return (
-    <section id="top" className="relative overflow-hidden bg-white px-6 pt-32 pb-20 md:pt-40 md:pb-28">
-      {/* atmosphere — soft blue glow + faint dot grid on white */}
+    <section id="top" className="relative overflow-hidden bg-background px-6 pt-32 pb-20 md:pt-40 md:pb-28">
+      {/* atmosphere — soft brand glow + faint dot grid on white */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(48% 36% at 50% 18%, var(--brand-soft) 0%, transparent 72%), linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(246,249,255,0.72) 78%, white 100%)",
+            "radial-gradient(48% 36% at 50% 18%, var(--brand-soft) 0%, transparent 72%), linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--muted) 72%, transparent) 78%, var(--background) 100%)",
         }}
       />
-      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-36 bg-gradient-to-b from-transparent via-white/75 to-white" />
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-36 bg-gradient-to-b from-transparent via-background/75 to-background" />
       <div
         className="pointer-events-none absolute inset-0 text-brand opacity-[0.06]"
         style={{
@@ -492,10 +493,10 @@ function Hero() {
 
         <motion.div {...rise(0.2)} className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <CtaLink href={JOIN_URL} external variant="primary" arrow>
-            Register your interest
+            Register Your Interest
           </CtaLink>
           <CtaLink href="#startups" variant="secondary">
-            See startups
+            See Startups
           </CtaLink>
         </motion.div>
 
@@ -511,7 +512,7 @@ function Hero() {
 
 function TrustBand() {
   return (
-    <section className="border-b border-border bg-gradient-to-b from-white via-white to-muted/25 px-6 py-12">
+    <section className="border-b border-border bg-gradient-to-b from-background via-background to-muted/25 px-6 py-12">
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-8 md:grid-cols-4">
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08} className="text-center">
@@ -557,10 +558,10 @@ function GrowthSketch() {
         </svg>
         <IconRocket className="absolute top-12 right-16 size-8 text-brand" />
         <Sparkle className="absolute bottom-16 left-20 size-4 text-brand/50" />
-        <div className="absolute bottom-12 left-20 max-w-28 font-serif text-sm leading-none text-muted-foreground">
+        <div className="absolute bottom-8 left-20 max-w-28 font-serif text-sm leading-none text-muted-foreground xl:bottom-12">
           you are here
         </div>
-        <div className="absolute top-18 right-24 max-w-28 text-right font-serif text-sm leading-none font-medium text-brand">
+        <div className="absolute top-24 right-6 max-w-28 text-right font-serif text-sm leading-none font-medium text-brand-strong xl:top-18 xl:right-24">
           Demo Day
         </div>
       </div>
@@ -573,7 +574,7 @@ function ProgramOverview() {
     <SectionShell id="program">
       <div className="grid items-center gap-14 md:grid-cols-2">
         <Reveal>
-          <Eyebrow>The program</Eyebrow>
+          <Eyebrow>The Program</Eyebrow>
           <h2
             data-gsap-heading
             className="mt-5 font-serif text-4xl leading-[1.1] font-medium tracking-tight text-foreground md:text-5xl"
@@ -619,7 +620,7 @@ function WhoShouldApply() {
   return (
     <SectionShell id="who">
       <Reveal className="max-w-2xl">
-        <Eyebrow>Who it's for</Eyebrow>
+        <Eyebrow>Who It's For</Eyebrow>
         <h2
           data-gsap-heading
           className="mt-5 text-4xl leading-tight font-bold tracking-tight text-foreground md:text-5xl"
@@ -635,8 +636,8 @@ function WhoShouldApply() {
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {PERSONAS.map((p, i) => (
           <Reveal key={p.tag} delay={(i % 4) * 0.07}>
-            <div data-gsap-item data-gsap-tilt className="h-full rounded-2xl border border-border bg-white p-6">
-              <span className="font-serif text-lg font-medium text-brand">{p.tag}</span>
+            <div data-gsap-item data-gsap-tilt className="h-full rounded-2xl border border-border bg-background p-6">
+              <span className="font-serif text-lg font-medium text-brand-strong">{p.tag}</span>
               <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{p.body}</p>
             </div>
           </Reveal>
@@ -645,8 +646,8 @@ function WhoShouldApply() {
 
       <Reveal delay={0.1}>
         <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
-          <div data-gsap-item className="bg-white p-8">
-            <p className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">You don't need</p>
+          <div data-gsap-item className="bg-background p-8">
+            <p className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">You Don't Need</p>
             <ul className="mt-5 space-y-3.5">
               {dont.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-[15px] text-muted-foreground">
@@ -658,8 +659,8 @@ function WhoShouldApply() {
               ))}
             </ul>
           </div>
-          <div data-gsap-item className="bg-white p-8">
-            <p className="text-sm font-semibold tracking-wide text-brand uppercase">You just need</p>
+          <div data-gsap-item className="bg-background p-8">
+            <p className="text-sm font-semibold tracking-wide text-brand-strong uppercase">You Just Need</p>
             <ul className="mt-5 space-y-3.5">
               {need.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-[15px] font-medium text-foreground">
@@ -681,7 +682,7 @@ function SuccessStories() {
   return (
     <SectionShell id="stories">
       <Reveal className="max-w-2xl">
-        <Eyebrow>Startup stories</Eyebrow>
+        <Eyebrow>Startup Stories</Eyebrow>
         <h2
           data-gsap-heading
           className="mt-5 font-serif text-4xl leading-[1.1] font-medium tracking-tight text-foreground md:text-5xl"
@@ -696,15 +697,15 @@ function SuccessStories() {
             <article
               data-gsap-item
               data-gsap-tilt
-              className="relative flex h-full flex-col rounded-2xl border border-border bg-white p-7"
+              className="relative flex h-full flex-col rounded-2xl border border-border bg-background p-7"
             >
-              <p className="text-xs font-semibold tracking-[0.16em] text-brand uppercase">Startup story</p>
+              <p className="text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">Startup Story</p>
               <h3 className="mt-4 font-serif text-2xl leading-tight font-medium text-foreground">{s.title}</h3>
               <p className="mt-4 flex-1 text-[15px] leading-relaxed text-muted-foreground">{s.story}</p>
               <div className="mt-6 border-t border-border pt-5">
                 <div className="flex items-center gap-3">
-                  <div className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-white">
-                    <img src={s.icon} alt={`${s.startup} logo`} className="h-full w-full object-cover" />
+                  <div className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-background">
+                    <img loading="lazy" src={s.icon} alt={`${s.startup} logo`} className="h-full w-full object-cover" />
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-foreground">{s.startup}</p>
@@ -740,7 +741,7 @@ function StartupLogoGrid({ className }: { className?: string }) {
             aria-label={`Visit ${logo.name}`}
             className="flex size-16 items-center justify-center overflow-hidden rounded-xl transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
-            <img src={logo.src} alt={logo.name} className="h-full w-full object-cover" />
+            <img loading="lazy" src={logo.src} alt={logo.name} className="h-full w-full object-cover" />
           </a>
         ))}
       </div>
@@ -781,7 +782,7 @@ function PinnedStartups() {
           gsap.set(el, {
             y: -4 * t,
             scale: 0.92 + 0.12 * t, // 0.92 -> 1.04, restrained and polished
-            opacity: 0.18 + 0.82 * t, // 0.18 -> 1
+            opacity: 0.7 + 0.3 * t, // 0.7 -> 1, the faintest that stays readable
           });
         });
       };
@@ -845,7 +846,7 @@ function PinnedStartups() {
                     aria-current={i === active ? "true" : undefined}
                     style={{ transformOrigin: "left center" }}
                     className={`block cursor-pointer font-sans text-4xl leading-none tracking-[-0.045em] transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:text-5xl lg:text-[3.6rem] ${
-                      i === active ? "font-semibold text-foreground" : "font-medium text-foreground/12"
+                      i === active ? "font-semibold text-foreground" : "font-medium text-muted-foreground"
                     }`}
                   >
                     <motion.span
@@ -880,34 +881,39 @@ function PinnedStartups() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="rounded-2xl border border-border bg-white p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)]"
+              className="rounded-2xl border border-border bg-background p-8 shadow-[0_24px_70px_rgba(15,23,42,0.08)]"
             >
               {current.isMilestone ? (
                 <>
-                  <span className="text-xs font-semibold tracking-[0.16em] text-brand uppercase">
+                  <span className="text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">
                     {current.category}
                   </span>
                   <h3 className="mt-3 font-serif text-4xl font-medium text-foreground">{current.name}</h3>
                   <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{current.blurb}</p>
-                  <p className="mt-5 text-sm font-semibold text-brand">{current.metric}</p>
+                  <p className="mt-5 text-sm font-semibold text-brand-strong">{current.metric}</p>
                   <StartupLogoGrid className="mt-7 aspect-auto min-h-72" />
                 </>
               ) : (
                 <>
-                  <div className="flex size-24 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white">
-                    <img src={current.image} alt={`${current.name} logo`} className="h-full w-full object-cover" />
+                  <div className="flex size-24 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background">
+                    <img
+                      loading="lazy"
+                      src={current.image}
+                      alt={`${current.name} logo`}
+                      className="h-full w-full object-cover"
+                    />
                   </div>
-                  <span className="mt-6 block text-xs font-semibold tracking-[0.16em] text-brand uppercase">
+                  <span className="mt-6 block text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">
                     {current.category}
                   </span>
                   <h3 className="mt-3 font-serif text-4xl font-medium text-foreground">{current.name}</h3>
                   <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{current.blurb}</p>
-                  <p className="mt-5 text-sm font-semibold text-brand">{current.metric}</p>
+                  <p className="mt-5 text-sm font-semibold text-brand-strong">{current.metric}</p>
                 </>
               )}
               {"url" in current && current.url && (
                 <CtaLink href={current.url} external variant="secondary" arrow className="mt-6">
-                  Visit startup
+                  Visit Startup
                 </CtaLink>
               )}
             </motion.article>
@@ -924,29 +930,31 @@ function StackedStartups() {
       {STARTUPS.map((s) => (
         <Reveal key={s.name}>
           {s.isMilestone ? (
-            <article className="rounded-2xl border border-border bg-white p-6 md:p-8">
-              <span className="inline-flex rounded-full border border-brand/15 bg-brand-soft px-3 py-1 text-xs font-semibold tracking-wide text-brand uppercase">
+            <article className="rounded-2xl border border-border bg-background p-6 md:p-8">
+              <span className="inline-flex rounded-full border border-brand/15 bg-brand-soft px-3 py-1 text-xs font-semibold tracking-wide text-brand-strong uppercase">
                 {s.category}
               </span>
               <h3 className="mt-4 font-serif text-3xl leading-tight font-medium text-foreground">{s.name}</h3>
               <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{s.blurb}</p>
-              <p className="mt-4 text-sm font-semibold text-brand">{s.metric}</p>
+              <p className="mt-4 text-sm font-semibold text-brand-strong">{s.metric}</p>
               <StartupLogoGrid className="mt-7 aspect-auto min-h-72" />
             </article>
           ) : (
-            <article className="flex flex-col gap-5 rounded-2xl border border-border bg-white p-6 sm:flex-row sm:items-start md:px-8 md:py-7">
-              <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white">
-                <img src={s.image} alt={`${s.name} logo`} className="h-full w-full object-cover" />
+            <article className="flex flex-col gap-5 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-start md:px-8 md:py-7">
+              <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background">
+                <img loading="lazy" src={s.image} alt={`${s.name} logo`} className="h-full w-full object-cover" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-xs font-semibold tracking-[0.16em] text-brand uppercase">{s.category}</span>
+                <span className="text-xs font-semibold tracking-[0.16em] text-brand-strong uppercase">
+                  {s.category}
+                </span>
                 <h3 className="mt-2 font-serif text-3xl leading-tight font-medium text-foreground">{s.name}</h3>
                 <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">{s.blurb}</p>
-                <p className="mt-4 text-sm font-semibold text-brand">{s.metric}</p>
+                <p className="mt-4 text-sm font-semibold text-brand-strong">{s.metric}</p>
               </div>
               {"url" in s && s.url && (
                 <CtaLink href={s.url} external variant="secondary" arrow className="shrink-0 sm:self-center">
-                  Visit startup
+                  Visit Startup
                 </CtaLink>
               )}
             </article>
@@ -972,6 +980,7 @@ function StartupsShowcase() {
 
   return (
     <section id="startups" className="bg-muted/30 py-24 md:py-28">
+      <h2 className="sr-only">Community Startups</h2>
       {enhanced ? <PinnedStartups /> : <StackedStartups />}
     </section>
   );
@@ -1054,7 +1063,7 @@ function FinalCta() {
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <CtaLink href={CONTACT_URL} variant="primary" arrow>
-              Get in touch
+              Get in Touch
             </CtaLink>
             <CtaLink href="#faq" variant="secondary">
               Read the FAQ
@@ -1073,7 +1082,7 @@ function FinalCta() {
 
 function Footer() {
   return (
-    <footer className="border-t border-border bg-white px-6 py-14">
+    <footer className="border-t border-border bg-background px-6 py-14">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
@@ -1087,22 +1096,22 @@ function Footer() {
           </div>
 
           <div className="flex flex-col gap-6 sm:flex-row sm:gap-16">
-            <nav className="flex flex-col gap-3">
+            <nav aria-label="Footer" className="flex flex-col md:gap-3">
               <p className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">Explore</p>
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="flex min-h-10 items-center text-sm text-muted-foreground transition-colors hover:text-foreground md:min-h-0"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
             <div className="flex flex-col gap-3">
-              <p className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">Get started</p>
+              <p className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">Get Started</p>
               <CtaLink href={CONTACT_URL} variant="primary" arrow className="w-fit px-4 py-2 text-[13px]">
-                Get in touch
+                Get in Touch
               </CtaLink>
               <div className="mt-1 flex items-center gap-2.5">
                 {SOCIALS.map((s) => (
@@ -1112,9 +1121,9 @@ function Footer() {
                     aria-label={s.name}
                     target="_blank"
                     rel="noreferrer"
-                    className="grid size-9 place-items-center rounded-full border border-border transition-colors hover:border-brand/40 hover:bg-brand-soft"
+                    className="grid size-10 place-items-center rounded-full border border-border transition-colors hover:border-brand/40 hover:bg-brand-soft"
                   >
-                    <img src={s.icon} alt="" className="size-4 opacity-50" />
+                    <img loading="lazy" src={s.icon} alt="" className="size-4 opacity-50" />
                   </a>
                 ))}
               </div>
@@ -1135,7 +1144,7 @@ function Footer() {
 
 function Home() {
   return (
-    <div className="min-h-screen bg-white text-foreground">
+    <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
         <Hero />

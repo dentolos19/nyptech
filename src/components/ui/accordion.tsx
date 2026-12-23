@@ -20,13 +20,13 @@ function AccordionItem({ question, children, value }: { question: ReactNode; chi
         <AccordionPrimitive.Trigger
           className={cn(
             "flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left",
-            "text-base font-medium text-foreground transition-colors outline-none",
-            "hover:text-brand focus-visible:text-brand",
-            "[&[data-panel-open]]:text-brand [&[data-panel-open]_svg]:rotate-45",
+            "text-base font-medium text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+            "hover:text-brand-strong focus-visible:text-brand-strong",
+            "[&[data-panel-open]]:text-brand-strong [&[data-panel-open]_svg]:rotate-45",
           )}
         >
           {question}
-          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-strong">
             <Plus className="size-4 transition-transform duration-300" />
           </span>
         </AccordionPrimitive.Trigger>

@@ -15,8 +15,8 @@
 
 ## Tokens
 
-- **Brand**: An orange palette with `brand` (`#fd5f00`), `brand-strong` (`#cf4e00`), `brand-soft` (`#fff0e7`), `brand-foreground` (white), and `ink`.
-- **Semantic Colors**: The shadcn set (`background`, `foreground`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `card`, `popover`, and `sidebar`) on a warm palette with dark brown foreground text (`#32180b`). `primary` and `ring` match the brand orange.
+- **Brand**: An orange palette with `brand` (`#fd5f00`), `brand-strong` (`#c04800`), `brand-soft` (`#fff0e7`), and `brand-foreground` (white). `brand` is only for large text, sketches, and outlines, because it reaches 3.1:1 on white. Small text and fills behind white text use `brand-strong`, which meets WCAG AA on every light surface.
+- **Semantic Colors**: The shadcn set (`background`, `foreground`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `card`, `popover`, and `sidebar`) on a warm palette with dark brown foreground text (`#32180b`). `primary` matches `brand-strong`, and `ring` matches `brand`.
 - **Charts**: `chart-1` to `chart-5`, from brand orange to pale peach.
 - **Radius**: `--radius` is `0.625rem`, with `sm` to `4xl` scaled from it.
 - **Fonts**: Geist Variable for sans and headings, and Fraunces Variable for serif display text, tuned with soft optical settings.
@@ -28,7 +28,7 @@
 ## Layout
 
 - The landing page stacks full-width sections, most wrapped in `SectionShell` with consistent padding, and a fixed navigation bar. Smooth scrolling offsets anchors below the navigation.
-- Calls to action use `CtaLink` with `primary` (brand fill) and `secondary` (bordered white) variants.
+- Calls to action use `CtaLink` with `primary` (`brand-strong` fill) and `secondary` (bordered white) variants.
 - Sections start with an `Eyebrow` label above the heading.
 
 ## Motion

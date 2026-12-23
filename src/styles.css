@@ -16,7 +16,6 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-soft: var(--brand-soft);
   --color-brand-foreground: var(--brand-foreground);
-  --color-ink: var(--ink);
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -68,19 +67,18 @@
 
   /* Orange brand */
   --brand: #fd5f00;
-  --brand-strong: #cf4e00;
+  --brand-strong: #c04800;
   --brand-soft: #fff0e7;
   --brand-foreground: #fff;
-  --ink: #fd5f00;
 
-  --primary: #fd5f00;
+  --primary: #c04800;
   --primary-foreground: #fff;
   --secondary: #fff8f4;
   --secondary-foreground: #32180b;
   --muted: #fff7f2;
   --muted-foreground: #715447;
   --accent: #fff0e7;
-  --accent-foreground: #cf4e00;
+  --accent-foreground: #c04800;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #f3ded2;
   --input: #f3ded2;
@@ -96,7 +94,7 @@
   --sidebar-primary: #fd5f00;
   --sidebar-primary-foreground: #fff;
   --sidebar-accent: #fff0e7;
-  --sidebar-accent-foreground: #cf4e00;
+  --sidebar-accent-foreground: #c04800;
   --sidebar-border: #f3ded2;
   --sidebar-ring: #fd5f00;
 }
