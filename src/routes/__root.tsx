@@ -17,6 +17,11 @@ export const Route = createRootRoute({
       {
         title: "NYP Technopreneurship",
       },
+      {
+        name: "description",
+        content:
+          "NYP Technopreneurship is Nanyang Polytechnic's student community for builders turning ideas into ventures through mentorship, funding guidance, and events.",
+      },
     ],
     links: [
       {
