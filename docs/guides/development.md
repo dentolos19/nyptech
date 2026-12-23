@@ -15,5 +15,6 @@ The app has no bindings or secrets. When it needs one, declare it on the Worker'
 ## Checks
 
 - `just check` runs lint fixes, formatting, and type checks with Bun. It can rewrite files.
+- `just test` runs the tests in `tests/`.
 - `just secure` runs the [security checks](security-checks.md).
-- The [Quality Gate](../../.github/workflows/test.yml) runs `just check` on pull requests and before every deployment.
+- The [Quality Gate](../../.github/workflows/test.yml) runs `just check` and `just test` on pull requests and before every deployment.

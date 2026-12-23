@@ -8,6 +8,8 @@ NYPTech is the public website of NYP Technopreneurship, Nanyang Polytechnic's st
 - `just install`: Install packages from the frozen lockfile and generate the route tree.
 - `just start`: Run the app locally through `alchemy dev` on port 3000.
 - `just check`: Lint, format, and type check with Bun.
+- `just test`: Run the tests in `tests/` with Bun.
+- `bun test tests/<name>.test.ts`: Run one test file.
 - `just secure`: Scan for leaked secrets, vulnerable dependencies, unsafe workflows, and risky code. See [Security Checks](docs/guides/security-checks.md).
 - `just plan`: Preview what `just deploy` would create or change.
 - `just drift`: Check the stage for changes made outside Alchemy. Exits with 2 when it finds drift and never repairs it.

@@ -18,6 +18,9 @@ start:
 check:
     bun lint --fix && bun fmt && bun check --no-script
 
+test:
+    bun test
+
 secure:
     #!/usr/bin/env bash
     set -uo pipefail
@@ -38,8 +41,9 @@ secure:
 plan *args:
     bun x alchemy plan --stage {{ quote(stage) }} {{ args }}
 
+# Reports resources changed outside Alchemy and exits 2 when it finds any. It never repairs: add --repair to do that.
 drift *args:
-    bun x alchemy drift --stage {{ quote(stage) }} {{ args }}
+    bun x alchemy drift --stage {{ quote(stage) }} --no-input {{ args }}
 
 deploy *args: install
     bun x alchemy deploy --stage {{ quote(stage) }} {{ args }}

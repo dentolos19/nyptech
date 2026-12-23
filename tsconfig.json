@@ -1,5 +1,5 @@
 {
-  "include": ["src", "*.config.ts", "alchemy.run.ts"],
+  "include": ["src", "tests", "*.config.ts", "alchemy.run.ts"],
   "compilerOptions": {
     "target": "es2022",
     "module": "esnext",

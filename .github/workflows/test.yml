@@ -39,3 +39,6 @@ jobs:
         run: |
           just check
           git diff --exit-code
+
+      - name: Run Tests
+        run: just test

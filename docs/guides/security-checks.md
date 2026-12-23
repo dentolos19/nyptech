@@ -11,7 +11,7 @@ The [Security Checks workflow](../../.github/workflows/security.yml) runs on eve
 
 These checks find known patterns. They do not test authentication, the deployed site, or its configuration, so they do not replace a security review.
 
-A failure does not stop a deployment: a new advisory can appear without any change here, and it must not block an urgent fix. The [Quality Gate](../../.github/workflows/test.yml) does: it runs `just check` on pull requests and before every deployment from `main`.
+A failure does not stop a deployment: a new advisory can appear without any change here, and it must not block an urgent fix. The [Quality Gate](../../.github/workflows/test.yml) does: it runs `just check` and `just test` on pull requests and before every deployment from `main`.
 
 ## Handling a Failure
 
