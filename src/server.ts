@@ -1,7 +1,9 @@
 import handler, { createServerEntry } from "@tanstack/react-start/server-entry";
 
+import { secureResponse } from "#/lib/http.server";
+
 export default createServerEntry({
-  fetch(request) {
-    return handler.fetch(request);
+  async fetch(request) {
+    return secureResponse(await handler.fetch(request));
   },
 });

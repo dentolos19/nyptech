@@ -24,6 +24,10 @@ The production Worker is protected: a plan that would replace or delete it fails
 
 [`public/_headers`](../../public/_headers) gives the fingerprinted `.js`, `.css`, and `.woff2` files in `/assets` a one-year `immutable` cache. The unhashed images copied from `public/assets` keep revalidating, and so does the HTML. Narrow the rules if an unhashed file of those types is ever added to `public/assets`.
 
+## Security Headers
+
+The Worker adds the security headers to every response through `secureResponse` in [`src/lib/http.server.ts`](../../src/lib/http.server.ts). Static assets skip the Worker, so the `/*` rule in `public/_headers` repeats them, and `tests/http.test.ts` fails when the two differ. The policy does not restrict scripts, because Cloudflare injects the Web Analytics beacon at the edge. See [ADR 0006](../decisions/0006-security-headers.md).
+
 ## Zone Settings
 
 The `nyptech.club` zone is managed in the dashboard, so the stack only reads it. The production stage declares two zone resources on it:
