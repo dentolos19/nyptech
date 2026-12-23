@@ -19,8 +19,8 @@ function AccordionItem({ question, children, value }: { question: ReactNode; chi
       <AccordionPrimitive.Header>
         <AccordionPrimitive.Trigger
           className={cn(
-            "flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left",
-            "text-base font-medium text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+            "flex w-full cursor-pointer items-center justify-between gap-4 rounded-md py-5 text-left",
+            "text-base font-medium text-foreground transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand",
             "hover:text-brand-strong focus-visible:text-brand-strong",
             "[&[data-panel-open]]:text-brand-strong [&[data-panel-open]_svg]:rotate-45",
           )}
@@ -32,7 +32,7 @@ function AccordionItem({ question, children, value }: { question: ReactNode; chi
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
       <AccordionPrimitive.Panel className="faq-panel">
-        <p className="max-w-2xl pr-10 pb-5 text-[15px] leading-relaxed text-muted-foreground">{children}</p>
+        <p className="max-w-2xl pt-0.5 pr-10 pb-5 text-[15px] leading-relaxed text-muted-foreground">{children}</p>
       </AccordionPrimitive.Panel>
     </AccordionPrimitive.Item>
   );

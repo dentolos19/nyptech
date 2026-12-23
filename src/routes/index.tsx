@@ -43,7 +43,7 @@ const PERSONAS = [
   },
 ];
 
-const STORIES = [
+const STORIES: { startup: string; icon: string; bleed?: boolean; title: string; story: string; outcome: string }[] = [
   {
     startup: "Virage",
     icon: "/assets/startups/virage.png",
@@ -55,6 +55,7 @@ const STORIES = [
   {
     startup: "ProcoLink",
     icon: "/assets/startups/procolink.png",
+    bleed: true,
     title: "Turning AI support into a real business.",
     story:
       "What began as a final-year project became a registered company. Its flagship product, AIRES, gives teams a human-like AI helpdesk for IT operations.",
@@ -76,6 +77,7 @@ const STARTUPS: {
   blurb: string;
   metric: string;
   image?: string;
+  bleed?: boolean;
   isMilestone?: boolean;
   url?: string;
 }[] = [
@@ -113,6 +115,7 @@ const STARTUPS: {
       "A suite of AI tools for customer support and sales. Its AIRES helpdesk supports IT operations and system administration with human-like assistance.",
     metric: "A registered company built from an NYP final-year project.",
     image: "/assets/startups/procolink.png",
+    bleed: true,
     url: "https://proco.link/",
   },
   {
@@ -125,19 +128,19 @@ const STARTUPS: {
   },
 ];
 
-// `cover` fills the tile and crops the wide empty margins some logos have.
-const STARTUP_LOGOS: { name: string; src: string; url: string; cover?: boolean }[] = [
+// `cover` fills the tile and crops the wide empty margins some logos have; `bleed` removes padding for dark full-bleed marks.
+const STARTUP_LOGOS: { name: string; src: string; url: string; cover?: boolean; bleed?: boolean }[] = [
   { name: "AirQueue", src: "/assets/startups/airqueue.svg", url: "https://airqueue.app/" },
   { name: "AkitaVault", src: "/assets/startups/akitavault.svg", url: "https://akitavault.com/", cover: true },
   { name: "AM Digiparts", src: "/assets/startups/amdigiparts.svg", url: "https://www.amdigiparts.com/" },
   { name: "ArchAIve", src: "/assets/startups/archaive.svg", url: "https://archaiveapp.com/" },
-  { name: "Bihance", src: "/assets/startups/bihance.png", url: "https://bihance.app/" },
+  { name: "Bihance", src: "/assets/startups/bihance.png", url: "https://bihance.app/", bleed: true },
   { name: "Camoji", src: "/assets/startups/camoji.svg", url: "https://camoji.io/" },
   { name: "Initiate", src: "/assets/startups/initiate.svg", url: "https://initiate.global/" },
   { name: "Keypiece AI", src: "/assets/startups/keypiece.svg", url: "https://www.keypiece.ai/" },
   { name: "NetVet", src: "/assets/startups/netvet.svg", url: "https://netvet.io/", cover: true },
   { name: "OneLLM", src: "/assets/startups/onellm.png", url: "https://onellm.dev/" },
-  { name: "ProcoLink", src: "/assets/startups/procolink.png", url: "https://proco.link/" },
+  { name: "ProcoLink", src: "/assets/startups/procolink.png", url: "https://proco.link/", bleed: true },
   { name: "Virage", src: "/assets/startups/virage.png", url: "https://virage.app/" },
   { name: "Proton", src: "/assets/startups/proton.svg", url: "https://proton.me/" },
   { name: "SparkJob", src: "/assets/startups/sparkjob.svg", url: "https://sparkjob.app/" },
@@ -246,9 +249,8 @@ function SectionShell({ id, children, className }: { id?: string; children: Reac
 
 // ── Navbar ─────────────────────────────────────────────────────────────────────
 
-// A nav link that draws a loose hand-drawn ink circle around itself on hover or
-// keyboard focus (and un-draws on leave/blur). Reuses the site's SketchCircle
-// ellipse path, stretched to the link via preserveAspectRatio="none".
+// A nav link that draws a loose hand-drawn underline beneath itself on hover or
+// keyboard focus (and un-draws on leave/blur), matching the site's SketchUnderline.
 function NavLink({ href, label }: { href: string; label: string }) {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(false);
@@ -266,21 +268,21 @@ function NavLink({ href, label }: { href: string; label: string }) {
         {label}
       </a>
       <svg
-        viewBox="0 0 220 90"
+        viewBox="0 0 200 14"
         preserveAspectRatio="none"
         fill="none"
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2 -right-3.5 -bottom-2 -left-3.5 text-brand"
+        className="pointer-events-none absolute -bottom-0.5 -left-0.5 h-2.5 w-[calc(100%+0.25rem)] text-brand"
       >
         <motion.path
-          d="M128 7c-40-6-92-2-112 18-18 18-6 41 30 51 39 11 110 9 150-9 30-14 26-40-8-54-20-8-46-11-70-11"
+          d="M3 9C36 3 64 11 98 6c30-4 64 6 99 1"
           stroke="currentColor"
-          strokeWidth={2}
+          strokeWidth={3}
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
           initial={false}
           animate={{ pathLength: active ? 1 : 0, opacity: active ? 1 : 0 }}
-          transition={{ duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
         />
       </svg>
     </span>
@@ -300,7 +302,12 @@ function MobileMenu() {
       >
         {open ? <X className="size-5" /> : <Menu className="size-5" />}
       </PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} className="gap-3 rounded-xl p-3 md:hidden">
+      <PopoverContent
+        align="end"
+        sideOffset={12}
+        backdrop
+        className="w-[calc(100vw-2rem)] max-w-sm gap-4 rounded-2xl border border-border p-4 shadow-xl ring-0 md:hidden"
+      >
         <nav aria-label="Menu" className="flex flex-col">
           {NAV_LINKS.map((link) => (
             <a
@@ -313,7 +320,7 @@ function MobileMenu() {
             </a>
           ))}
         </nav>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 border-t border-border pt-3">
           <CtaLink href={JOIN_URL} external onClick={close}>
             Register Your Interest
           </CtaLink>
@@ -339,8 +346,8 @@ function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b px-6 transition-all duration-300",
-        scrolled ? "border-border bg-background" : "border-transparent bg-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b bg-background px-6 transition-all duration-300",
+        scrolled ? "border-border" : "border-transparent",
       )}
     >
       <nav
@@ -375,10 +382,14 @@ function Navbar() {
 const RISE = "animate-in fade-in slide-in-from-bottom-5 fill-mode-both duration-700 ease-out";
 
 // Community logos stuck around the headline on wide screens, and in a row under the buttons elsewhere.
-const STICKERS = [
+const STICKERS: { src: string; bleed?: boolean; className: string }[] = [
   { src: "/assets/startups/virage.png", className: "xl:top-[20%] xl:left-[7%] xl:-rotate-8 delay-300" },
   { src: "/assets/startups/keypiece.svg", className: "xl:top-[44%] xl:left-[2.5%] xl:rotate-5 delay-500" },
-  { src: "/assets/startups/procolink.png", className: "xl:top-[67%] xl:left-[10%] xl:-rotate-4 delay-700" },
+  {
+    src: "/assets/startups/procolink.png",
+    bleed: true,
+    className: "xl:top-[67%] xl:left-[10%] xl:-rotate-4 delay-700",
+  },
   { src: "/assets/startups/camoji.svg", className: "xl:top-[17%] xl:right-[5%] xl:rotate-7 delay-400" },
   { src: "/assets/startups/amdigiparts.svg", className: "xl:top-[45%] xl:right-[2%] xl:-rotate-6 delay-600" },
   { src: "/assets/startups/airqueue.svg", className: "xl:top-[68%] xl:right-[9%] xl:rotate-4 delay-800" },
@@ -437,8 +448,10 @@ function Hero() {
           <StartupLogo
             key={s.src}
             src={s.src}
+            bleed={s.bleed}
             className={cn(
-              "size-12 animate-in duration-500 ease-out fill-mode-both zoom-in-50 fade-in max-[380px]:size-10 xl:absolute xl:size-22 xl:rounded-2xl xl:p-2 xl:shadow-sm",
+              "size-12 animate-in duration-500 ease-out fill-mode-both zoom-in-50 fade-in max-[380px]:size-10 xl:absolute xl:size-22 xl:rounded-2xl xl:shadow-sm",
+              !s.bleed && "xl:p-2",
               s.className,
             )}
           />
@@ -454,11 +467,11 @@ function TrustBand() {
   return (
     <section className="px-6 pb-12">
       <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-8 border-t border-border pt-10 md:grid-cols-4">
-        {STATS.map((s, i) => (
-          <Reveal key={s.label} delay={i * 0.08} className="flex flex-col-reverse gap-1 text-center">
+        {STATS.map((s) => (
+          <div key={s.label} className={cn(RISE, "flex flex-col-reverse gap-1 text-center delay-200")}>
             <dt className="text-sm text-muted-foreground">{s.label}</dt>
             <dd className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{s.value}</dd>
-          </Reveal>
+          </div>
         ))}
       </dl>
     </section>
@@ -513,12 +526,12 @@ function ProgramOverview() {
     <SectionShell id="program">
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-14">
         <Reveal>
-          <SectionHeading eyebrow="The Program">
+          <SectionHeading eyebrow="The program">
             So, what is it,
             <br />
             <span className="relative mt-3 inline-block">
               really?
-              <SketchCircle className="absolute -inset-x-4 -inset-y-1.5 h-[calc(100%+0.75rem)] w-[calc(100%+2rem)]" />
+              <SketchCircle className="absolute -inset-x-6 -inset-y-2.5 h-[calc(100%+1.25rem)] w-[calc(100%+3rem)]" />
             </span>
           </SectionHeading>
           <div className="mt-8 flex flex-col gap-5 leading-relaxed text-muted-foreground">
@@ -555,7 +568,7 @@ function WhoShouldApply() {
   return (
     <SectionShell id="who" className="bg-muted">
       <Reveal className="max-w-2xl">
-        <SectionHeading eyebrow="Who It's For">You don't have to be a “startup person.”</SectionHeading>
+        <SectionHeading eyebrow="Who it's for">You don't have to be a “startup person.”</SectionHeading>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
           You just need an idea you can't stop thinking about, and the will to build it. The rest, we'll figure out
           together.
@@ -564,14 +577,14 @@ function WhoShouldApply() {
 
       {/* The four stages climb from left to right on wide screens and run down a line elsewhere. */}
       <Reveal className="relative mt-10 md:mt-12">
-        <SketchClimb className="absolute inset-x-0 top-0 hidden h-28 w-full lg:block" />
+        <SketchClimb className="absolute top-0 left-2 hidden h-28 w-[75%] lg:block" />
         <ol className="relative ml-1.5 grid lg:ml-0 lg:grid-cols-4">
           {PERSONAS.map((p) => (
             <li
               key={p.tag}
               className="relative border-l-3 border-brand/50 pb-10 pl-6 last:border-transparent last:pb-0 lg:border-l-0 lg:pr-8 lg:pb-0 lg:pl-0 lg:nth-1:pt-24 lg:nth-2:pt-16 lg:nth-3:pt-8"
             >
-              <span className="absolute top-0 -left-[9.5px] size-4 rounded-full bg-brand ring-4 ring-muted lg:static lg:block" />
+              <span className="absolute top-0 -left-[9.5px] z-10 size-4 rounded-full bg-brand ring-4 ring-muted lg:static lg:block lg:ring-0" />
               <h3 className="-mt-2 font-serif text-2xl font-medium text-foreground lg:mt-5">{p.tag}</h3>
               <p className="mt-2 leading-relaxed text-muted-foreground">{p.body}</p>
             </li>
@@ -582,7 +595,7 @@ function WhoShouldApply() {
       <Reveal delay={0.1}>
         <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
           <div className="bg-background p-6 md:p-8">
-            <h3 className="font-serif text-xl font-medium text-muted-foreground">You Don't Need</h3>
+            <h3 className="font-serif text-xl font-medium text-muted-foreground">You don't need</h3>
             <ul className="mt-5 flex flex-col gap-3.5">
               {dont.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-[15px] text-muted-foreground">
@@ -595,7 +608,7 @@ function WhoShouldApply() {
             </ul>
           </div>
           <div className="bg-background p-6 md:p-8">
-            <h3 className="font-serif text-xl font-medium text-brand-strong">You Just Need</h3>
+            <h3 className="font-serif text-xl font-medium text-brand-strong">You just need</h3>
             <ul className="mt-5 flex flex-col gap-3.5">
               {need.map((item) => (
                 <li key={item} className="flex items-center gap-3 text-[15px] font-medium text-foreground">
@@ -617,7 +630,7 @@ function SuccessStories() {
   return (
     <SectionShell id="stories" className="bg-muted">
       <Reveal className="max-w-2xl">
-        <SectionHeading eyebrow="Startup Stories">
+        <SectionHeading eyebrow="Startup stories">
           From student problems to ventures with <span className="whitespace-nowrap">real-world</span> impact.
         </SectionHeading>
       </Reveal>
@@ -627,14 +640,16 @@ function SuccessStories() {
           <Reveal key={s.startup} delay={i * 0.1} className="h-full md:px-8 md:first:pl-0 md:last:pr-0">
             <article className="flex h-full flex-col">
               <div className="flex items-center gap-3">
-                <StartupLogo name={s.startup} src={s.icon} className="size-12" />
+                <StartupLogo name={s.startup} src={s.icon} bleed={s.bleed} className="size-12" />
                 <p className="font-semibold text-foreground">{s.startup}</p>
               </div>
               <h3 className="mt-6 font-serif text-2xl leading-tight font-medium text-balance text-foreground">
                 {s.title}
               </h3>
-              <p className="mt-3 mb-5 leading-relaxed text-muted-foreground">{s.story}</p>
-              <p className="mt-auto text-sm font-semibold text-brand-strong">{s.outcome}</p>
+              <p className="mt-3 mb-6 leading-relaxed text-muted-foreground">{s.story}</p>
+              <p className="mt-auto border-t border-border pt-4 text-sm font-semibold text-brand-strong md:min-h-14">
+                {s.outcome}
+              </p>
             </article>
           </Reveal>
         ))}
@@ -646,11 +661,13 @@ function SuccessStories() {
 // ── Startups showcase ────────────────────────────────────────────────────────
 
 function StartupLogo({
+  bleed = false,
   className,
   cover = false,
   name,
   src,
 }: {
+  bleed?: boolean;
   className?: string;
   cover?: boolean;
   name?: string;
@@ -659,7 +676,8 @@ function StartupLogo({
   return (
     <span
       className={cn(
-        "flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background p-1",
+        "flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-background",
+        !bleed && "p-1",
         className,
       )}
     >
@@ -667,7 +685,10 @@ function StartupLogo({
         loading={name ? "lazy" : undefined}
         src={src}
         alt={name ? `${name} logo` : ""}
-        className={cn("size-full rounded-lg", cover ? "object-cover" : "object-contain")}
+        className={cn(
+          "size-full",
+          bleed ? "object-cover" : cn("rounded-lg", cover ? "object-cover" : "object-contain"),
+        )}
       />
     </span>
   );
@@ -675,7 +696,7 @@ function StartupLogo({
 
 function StartupLogoGrid({ className }: { className?: string }) {
   return (
-    <ul className={cn("grid grid-cols-4 gap-3 sm:grid-cols-5", className)}>
+    <ul className={cn("grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-5 sm:justify-items-start", className)}>
       {STARTUP_LOGOS.map((logo) => (
         <li key={logo.name}>
           <a
@@ -685,7 +706,13 @@ function StartupLogoGrid({ className }: { className?: string }) {
             aria-label={`Visit ${logo.name}`}
             className="block w-fit rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <StartupLogo name={logo.name} src={logo.src} cover={logo.cover} className="size-14 md:size-16" />
+            <StartupLogo
+              name={logo.name}
+              src={logo.src}
+              cover={logo.cover}
+              bleed={logo.bleed}
+              className="size-14 md:size-16"
+            />
           </a>
         </li>
       ))}
@@ -714,7 +741,7 @@ function PinnedStartupName({
 }) {
   // Emphasis fades with the distance from the scroll position: 1 at this name, 0 from 1.8 names away.
   const emphasis = useTransform(progress, (value) => 1 - Math.min(Math.abs(index - value * LAST_STARTUP), 1.8) / 1.8);
-  const opacity = useTransform(emphasis, [0, 1], [0.7, 1]); // 0.7 is the faintest that stays readable.
+  const opacity = useTransform(emphasis, [0, 1], [0.78, 1]); // 0.78 keeps muted-foreground above 4:1 on white.
   const scale = useTransform(emphasis, [0, 1], [0.92, 1.04]);
 
   return (
@@ -738,7 +765,11 @@ function PinnedStartupName({
 // sections below land in the right place before the scripts load.
 function PinnedStartups({ className }: { className?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const hasMounted = useRef(false);
   const [active, setActive] = useState(0);
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
   const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (value) => setActive(Math.round(value * LAST_STARTUP)));
 
@@ -775,23 +806,36 @@ function PinnedStartups({ className }: { className?: string }) {
 
           <motion.article
             key={active}
-            initial={{ opacity: 0, y: 8 }}
+            initial={hasMounted.current ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="flex min-h-[29rem] min-w-0 flex-col items-start rounded-2xl border border-border bg-background p-8 lg:p-10"
           >
             {current.image && (
-              <StartupLogo name={current.name} src={current.image} className="mb-6 size-24 rounded-2xl" />
+              <StartupLogo
+                name={current.name}
+                src={current.image}
+                bleed={current.bleed}
+                className="mb-6 size-24 rounded-2xl"
+              />
             )}
             <p className="text-sm font-medium text-brand-strong">{current.category}</p>
             <h3 className="mt-3 font-serif text-4xl font-medium text-foreground">{current.name}</h3>
-            <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{current.blurb}</p>
-            <p className="mt-4 text-sm font-semibold text-brand-strong">{current.metric}</p>
-            {current.isMilestone && <StartupLogoGrid className="mt-7 w-full" />}
-            {current.url && (
-              <CtaLink href={current.url} external variant="secondary" arrow className="mt-auto">
-                Visit {current.name}
-              </CtaLink>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">{current.blurb}</p>
+            {current.isMilestone ? (
+              <>
+                <p className="mt-4 text-sm font-semibold text-brand-strong">{current.metric}</p>
+                <StartupLogoGrid className="mt-7 w-full" />
+              </>
+            ) : (
+              <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+                <p className="max-w-sm text-sm font-semibold text-brand-strong">{current.metric}</p>
+                {current.url && (
+                  <CtaLink href={current.url} external variant="secondary" arrow className="shrink-0">
+                    Visit {current.name}
+                  </CtaLink>
+                )}
+              </div>
             )}
           </motion.article>
         </div>
@@ -812,7 +856,7 @@ function StackedStartups({ className }: { className?: string }) {
             <article className="flex flex-col gap-5 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-start md:px-8 md:py-7">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-4">
-                  {s.image && <StartupLogo name={s.name} src={s.image} className="size-16" />}
+                  {s.image && <StartupLogo name={s.name} src={s.image} bleed={s.bleed} className="size-16" />}
                   <div>
                     <p className="text-sm font-medium text-brand-strong">{s.category}</p>
                     <h3 className="mt-1 font-serif text-3xl leading-tight font-medium text-foreground">{s.name}</h3>
@@ -946,8 +990,14 @@ function Footer() {
             </nav>
             <div className="flex flex-col gap-3">
               <p className="text-sm font-semibold text-foreground">Get Started</p>
-              <CtaLink href={CONTACT_URL} variant="primary" arrow className="w-fit px-4 py-2 text-[13px] md:min-h-10">
-                Get in Touch
+              <CtaLink
+                href={JOIN_URL}
+                external
+                variant="primary"
+                arrow
+                className="w-fit px-4 py-2 text-[13px] md:min-h-10"
+              >
+                Register Your Interest
               </CtaLink>
               <a
                 href={CONTACT_URL}

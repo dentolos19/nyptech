@@ -115,14 +115,14 @@ export function SketchCircle({ className, delay = 0.2 }: { className?: string; d
 export function SketchClimb({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 100 112"
+      viewBox="0 0 75 112"
       preserveAspectRatio="none"
       fill="none"
       aria-hidden="true"
       className={cn("text-brand/50", className)}
     >
       <path
-        d="M.7 104C9 101 17 78 25.7 72S42 51 50.7 40 66 17 75.7 8"
+        d="M0 104C8 93 17 82 25 72C33 62 42 50 50 40C58 30 67 19 75 8"
         stroke="currentColor"
         strokeWidth="3"
         strokeLinecap="round"

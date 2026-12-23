@@ -14,13 +14,20 @@ function PopoverContent({
   className,
   align = "center",
   alignOffset = 0,
+  backdrop = false,
   side = "bottom",
   sideOffset = 4,
   ...props
 }: PopoverPrimitive.Popup.Props &
-  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset">) {
+  Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & { backdrop?: boolean }) {
   return (
     <PopoverPrimitive.Portal>
+      {backdrop && (
+        <PopoverPrimitive.Backdrop
+          data-slot="popover-backdrop"
+          className="fixed inset-0 z-40 bg-foreground/20 backdrop-blur-[1px] duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
+        />
+      )}
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
