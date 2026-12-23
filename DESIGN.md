@@ -6,11 +6,11 @@
 - shadcn/ui components in the `base-vega` style on Base UI, configured in [`components.json`](components.json), live in [`src/components/ui/`](src/components/ui/).
 - Icons come from Lucide, with hand-drawn sketch decorations and icons in [`sketch.tsx`](src/components/sketch.tsx).
 - Motion handles entrance animations, and GSAP with ScrollTrigger handles scroll-driven section animations.
-- [`AppProvider`](src/components/app-provider.tsx) wraps the app with the theme provider, tooltips, and the Sonner toaster.
+- [`ThemeProvider`](src/components/theme-provider.tsx) wraps the app.
 
 ## Styling
 
-- Tailwind CSS 4 with tokens as CSS variables in [`src/styles.css`](src/styles.css), plus `tw-animate-css`, the shadcn Tailwind preset, and the typography plugin.
+- Tailwind CSS 4 with tokens as CSS variables in [`src/styles.css`](src/styles.css), plus `tw-animate-css` and the shadcn Tailwind preset.
 - Merge classes with `cn` from [`src/lib/utils.ts`](src/lib/utils.ts).
 
 ## Tokens

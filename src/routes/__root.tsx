@@ -1,6 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
-import AppProvider from "#/components/app-provider";
+import ThemeProvider from "#/components/theme-provider";
 
 import appCss from "#/styles.css?url";
 
@@ -40,7 +40,7 @@ export const Route = createRootRoute({
         <HeadContent />
       </head>
       <body className={"antialiased"}>
-        <AppProvider>{children}</AppProvider>
+        <ThemeProvider>{children}</ThemeProvider>
         <Scripts />
       </body>
     </html>
