@@ -91,10 +91,16 @@ export function SketchUnderline({
   );
 }
 
-/** Loose hand-drawn ellipse to circle a word. */
+/** Loose hand-drawn ellipse to circle a word. Stretches to the size it is given. */
 export function SketchCircle({ className, delay = 0.2 }: { className?: string; delay?: number }) {
   return (
-    <svg viewBox="0 0 220 90" fill="none" aria-hidden="true" className={cn("text-brand", className)}>
+    <svg
+      viewBox="0 0 220 90"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      className={cn("text-brand", className)}
+    >
       <DrawPath
         d="M128 7c-40-6-92-2-112 18-18 18-6 41 30 51 39 11 110 9 150-9 30-14 26-40-8-54-20-8-46-11-70-11"
         delay={delay}
@@ -105,29 +111,20 @@ export function SketchCircle({ className, delay = 0.2 }: { className?: string; d
   );
 }
 
-/** Four-point hand-drawn sparkle. */
-export function Sparkle({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("text-brand", className)}>
-      <path d="M12 2c1 6 3 8 9 10-6 2-8 4-9 10-1-6-3-8-9-10 6-2 8-4 9-10Z" fill="currentColor" opacity="0.9" />
-    </svg>
-  );
-}
-
-/** Rough rectangular frame (two slightly offset strokes for a sketched look). */
-export function SketchFrame({ className }: { className?: string }) {
+/** Hand-drawn line that climbs through four evenly spaced steps. Stretches to the size it is given. */
+export function SketchClimb({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 100 100"
+      viewBox="0 0 100 112"
       preserveAspectRatio="none"
       fill="none"
       aria-hidden="true"
-      className={cn("text-brand/30", className)}
+      className={cn("text-brand/50", className)}
     >
       <path
-        d="M4 6c24-2 60-3 92 0 2 26 2 60 0 88-30 2-66 2-92 0-2-28-2-60 0-88Z"
+        d="M.7 104C9 101 17 78 25.7 72S42 51 50.7 40 66 17 75.7 8"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="3"
         strokeLinecap="round"
         vectorEffect="non-scaling-stroke"
       />

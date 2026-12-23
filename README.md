@@ -11,10 +11,10 @@ The site is a single animated landing page built with TanStack Start and served 
 - **Hero**: A headline with calls to action to register interest or browse the startups.
 - **Program Overview**: Workshops, founder conversations, community events, and funding guidance.
 - **Who Should Apply**: The student personas the club serves and what applicants do not need.
-- **Success Stories**: Short stories from community startups.
 - **Startups Showcase**: Community startups with descriptions and links, pinned and animated on wide screens.
+- **Success Stories**: Short stories from community startups.
 - **FAQ**: Common questions in an accordion.
-- **Contact**: Email and links to Instagram, LinkedIn, Discord, and Telegram.
+- **Contact**: The interest form, email, and links to Instagram, LinkedIn, Discord, and Telegram.
 
 ## Tech Stack
 
@@ -22,7 +22,7 @@ The site is a single animated landing page built with TanStack Start and served 
 - [Cloudflare Workers](https://developers.cloudflare.com/workers/) for hosting.
 - [Alchemy](https://alchemy.run) for declaring and deploying the Worker.
 - [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) with [Tailwind CSS](https://tailwindcss.com) for the interface.
-- [Motion](https://motion.dev) and [GSAP](https://gsap.com) for entrance and scroll-driven animations.
+- [Motion](https://motion.dev) for entrance and scroll-driven animations.
 - [Bun](https://bun.sh) for packages, linting, formatting, type checking, and tests.
 
 ## Getting Started

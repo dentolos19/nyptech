@@ -18,7 +18,7 @@ NYPTech is the public website of NYP Technopreneurship, Nanyang Polytechnic's st
 
 ## Stack
 
-TanStack Start with React 19 on Cloudflare Workers, deployed with Alchemy, with shadcn/ui on Base UI, Tailwind CSS 4, Motion, GSAP, and Bun.
+TanStack Start with React 19 on Cloudflare Workers, deployed with Alchemy, with shadcn/ui on Base UI, Tailwind CSS 4, Motion, and Bun.
 
 ## Rules
 

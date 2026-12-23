@@ -13,15 +13,17 @@ NYPTech is the public website of NYP Technopreneurship, a student-led community 
 
 The site is a single landing page in [`src/routes/index.tsx`](src/routes/index.tsx) with these sections:
 
-- **Navigation**: Anchor links to the program, startups, and FAQ sections, plus a contact button.
-- **Hero**: The headline and calls to action to register interest through an external form or to see the startups.
+- **Navigation**: Anchor links to the program, startups, and FAQ sections, plus a button to register interest. On small screens they sit in a menu with a contact button.
+- **Hero**: The headline, the logos of some community startups, and calls to action to register interest through an external form or to see the startups.
 - **Stats**: Headline figures for startups, mentors, funding support, and events.
 - **Program Overview**: What the club offers, including workshops, founder conversations, community events, and funding guidance.
-- **Who Should Apply**: The personas the club serves and what applicants do not need.
+- **Who Should Apply**: The stages the club serves, from exploring to running a venture, and what applicants do and do not need.
+- **Startups Showcase**: Community startups with descriptions and links, pinned and animated on wide screens and stacked on small or short screens or with reduced motion.
 - **Success Stories**: Short stories from community startups.
-- **Startups Showcase**: Community startups with descriptions and links, pinned and animated on wide screens and stacked on small screens or with reduced motion.
 - **FAQ**: Common questions in an accordion.
-- **Final Call to Action and Footer**: Contact by email, links to Instagram, LinkedIn, Discord, and Telegram.
+- **Final Call to Action and Footer**: Register interest or contact the club by email, with links to Instagram, LinkedIn, Discord, and Telegram.
+
+Links shared to social apps show [`public/preview.png`](public/preview.png).
 
 ## Scope
 
