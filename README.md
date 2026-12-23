@@ -23,7 +23,7 @@ The site is a single animated landing page built with TanStack Start and served 
 - [Alchemy](https://alchemy.run) for declaring and deploying the Worker.
 - [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) with [Tailwind CSS](https://tailwindcss.com) for the interface.
 - [Motion](https://motion.dev) and [GSAP](https://gsap.com) for entrance and scroll-driven animations.
-- [Bun](https://bun.sh) for packages, linting, formatting, and type checking.
+- [Bun](https://bun.sh) for packages, linting, formatting, type checking, and tests.
 
 ## Getting Started
 

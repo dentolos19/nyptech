@@ -7,6 +7,7 @@ This guide covers what goes beyond the [README Setup](../../README.md#setup): th
 - `just start` runs `alchemy dev` from [`alchemy.run.ts`](../../alchemy.run.ts) on http://localhost:3000. The Worker runs on this machine, and the stage's state stays in `.alchemy/`. Nothing is created in Cloudflare, and no credentials are needed.
 - The local stage is named after the user, such as `dev_dennise`.
 - `just install` regenerates the route tree in `src/routeTree.gen.ts`, and the dev server keeps it current.
+- If the first request after a start is cancelled while the page is still compiling, every later request returns a 500, because the Workers runtime drops the half-finished import. Restart `just start`. The production build is not affected.
 
 ## Bindings
 
