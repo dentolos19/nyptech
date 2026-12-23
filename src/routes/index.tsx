@@ -226,6 +226,17 @@ function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
+// The page works without scroll animations, so a failed download only skips them.
+async function loadGsap() {
+  try {
+    const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+    gsap.registerPlugin(ScrollTrigger);
+    return { gsap, ScrollTrigger };
+  } catch {
+    return undefined;
+  }
+}
+
 function useGsapSectionAnimations(sectionRef: RefObject<HTMLElement | null>) {
   const reduced = useReducedMotion();
 
@@ -238,10 +249,9 @@ function useGsapSectionAnimations(sectionRef: RefObject<HTMLElement | null>) {
     const cleanups: (() => void)[] = [];
 
     (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-      if (cancelled) return;
-
-      gsap.registerPlugin(ScrollTrigger);
+      const loaded = await loadGsap();
+      if (cancelled || !loaded) return;
+      const { gsap, ScrollTrigger } = loaded;
 
       ctx = gsap.context(() => {
         const heading = section.querySelector<HTMLElement>("[data-gsap-heading]");
@@ -257,6 +267,8 @@ function useGsapSectionAnimations(sectionRef: RefObject<HTMLElement | null>) {
               opacity: 1,
               y: 0,
               clipPath: "inset(0 0 0% 0)",
+              // The finished clip would still cut off the sketches drawn around the heading.
+              clearProps: "clipPath",
               duration: 0.9,
               ease: "power3.out",
               scrollTrigger: { trigger: heading, start: "top 82%", once: true },
@@ -419,7 +431,7 @@ function Navbar() {
           ))}
         </div>
 
-        <CtaLink href={CONTACT_URL} external variant="primary" className="px-4 py-2 text-[13px]">
+        <CtaLink href={CONTACT_URL} variant="primary" className="px-4 py-2 text-[13px]">
           Get in touch
         </CtaLink>
       </nav>
@@ -432,9 +444,9 @@ function Navbar() {
 function Hero() {
   const reduced = useReducedMotion();
   const rise = (delay: number) => ({
-    initial: reduced ? false : { opacity: 0, y: 22 },
+    initial: { opacity: 0, y: 22 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const },
+    transition: reduced ? { duration: 0 } : { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] as const },
   });
 
   return (
@@ -530,10 +542,10 @@ function GrowthSketch() {
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
+            initial={{ pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduced ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }}
           />
           <path
             d="M244 44l-2-22m2 22l20-6"
@@ -752,9 +764,9 @@ function PinnedStartups() {
     let cancelled = false;
 
     (async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
-      if (cancelled) return;
-      gsap.registerPlugin(ScrollTrigger);
+      const loaded = await loadGsap();
+      if (cancelled || !loaded) return;
+      const { gsap, ScrollTrigger } = loaded;
 
       const maxIdx = STARTUPS.length - 1;
       const FALLOFF = 1.8; // how many neighbours away the emphasis reaches
@@ -1041,7 +1053,7 @@ function FinalCta() {
             get involved.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <CtaLink href={CONTACT_URL} external variant="primary" arrow>
+            <CtaLink href={CONTACT_URL} variant="primary" arrow>
               Get in touch
             </CtaLink>
             <CtaLink href="#faq" variant="secondary">
@@ -1089,7 +1101,7 @@ function Footer() {
             </nav>
             <div className="flex flex-col gap-3">
               <p className="text-xs font-semibold tracking-[0.16em] text-muted-foreground uppercase">Get started</p>
-              <CtaLink href={CONTACT_URL} external variant="primary" arrow className="w-fit px-4 py-2 text-[13px]">
+              <CtaLink href={CONTACT_URL} variant="primary" arrow className="w-fit px-4 py-2 text-[13px]">
                 Get in touch
               </CtaLink>
               <div className="mt-1 flex items-center gap-2.5">

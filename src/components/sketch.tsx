@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { cn } from "#/lib/utils";
 
 // ── Scroll reveal ────────────────────────────────────────────────────────────
-// Fade + rise as the element scrolls into view. Honors reduced-motion.
+// Fade + rise as the element scrolls into view. With reduced motion it appears at once. `initial` stays the same either
+// way, because the server cannot know the preference and a different first render breaks hydration.
 
 export function Reveal({
   children,
@@ -20,10 +21,10 @@ export function Reveal({
   const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={reduced ? false : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduced ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -57,10 +58,10 @@ function DrawPath({
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
-      initial={reduced ? { pathLength: 1 } : { pathLength: 0 }}
+      initial={{ pathLength: 0 }}
       whileInView={{ pathLength: 1 }}
       viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduced ? { duration: 0 } : { duration, delay, ease: [0.22, 1, 0.36, 1] }}
     />
   );
 }

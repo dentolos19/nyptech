@@ -33,5 +33,5 @@
 
 ## Motion
 
-- Respect reduced motion. The stylesheet shortens all animations and transitions under `prefers-reduced-motion`, and components check `useReducedMotion` before animating.
+- Respect reduced motion. The stylesheet shortens all animations and transitions under `prefers-reduced-motion`, and components check `useReducedMotion` before animating. Give Motion elements the same `initial` in both cases and shorten the `transition` instead, or the server and client markup differ.
 - The FAQ accordion animates its height with Base UI's exposed panel height.
