@@ -125,7 +125,7 @@ test("the icons and link preview exist", async () => {
   const { links = [], meta = [] } = await RootRoute.options.head!({} as never);
   const icons = links.filter((link) => link?.rel?.includes("icon")).map((link) => link!.href!);
   const preview = meta.find((tag) => tag && "property" in tag && tag.property === "og:image")!.content!;
-  expect(icons).toHaveLength(3);
+  expect(icons).toHaveLength(4);
   expect(preview).toStartWith("https://nyptech.club/");
   for (const path of [...icons, new URL(preview).pathname]) expect(existsSync(`public${path}`)).toBe(true);
 });
