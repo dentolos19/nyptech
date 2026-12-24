@@ -4,6 +4,7 @@ import { existsSync } from "node:fs";
 import type { ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 
+import { Brand } from "#/components/brand";
 import { Route as RootRoute } from "#/routes/__root";
 import { Route } from "#/routes/index";
 
@@ -92,6 +93,26 @@ test("the footer links to the interest form and email", () => {
   const footer = html.slice(html.indexOf("<footer"), html.indexOf("</footer>"));
   expect(footer).toContain("https://nyptech.fillout.com/t/gFof1XTvNrus");
   expect(footer).toContain("mailto:nyptechnopreneurs@gmail.com");
+});
+
+test("the program lists what students can take part in", () => {
+  const program = html.slice(html.indexOf('id="program"'), html.indexOf('id="who"'));
+  for (const name of ["Workshops", "Founder conversations", "Community events", "Funding guidance"])
+    expect(program).toContain(name);
+});
+
+// The club welcomes students with no idea yet, so the requirements must not ask for one.
+test("the requirements do not demand an idea", () => {
+  const who = html.slice(html.indexOf('id="who"'), html.indexOf('id="startups"'));
+  expect(who).toContain("no idea yet");
+  expect(who).toContain("an idea, or the curiosity to find one");
+  expect(who).not.toContain("You just need an idea");
+});
+
+test("the compact brand keeps the club's name for screen readers", () => {
+  const compact = renderToString(<Brand compact />);
+  expect(compact).toContain("max-md:sr-only");
+  expect(compact).toContain("NYP Technopreneurship");
 });
 
 test("the startup logo grid divides evenly on small and wide screens", () => {

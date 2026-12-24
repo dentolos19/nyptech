@@ -27,10 +27,10 @@
 
 ## Layout
 
-- The landing page stacks full-width sections, most wrapped in `SectionShell` with consistent padding, and a fixed navigation bar. Smooth scrolling offsets anchors below the navigation.
+- The landing page stacks full-width sections, most wrapped in `SectionShell` with consistent padding, and a fixed navigation bar. Smooth scrolling offsets anchors by the height of the scrolled navigation, so a section starts right below it. The pinned showcase starts at the top of the window instead, which centers it.
 - The navigation, sections, and footer share one content width, `max-w-6xl` inside `px-6`, so their edges line up.
 - Sections alternate between `background` and `muted`, and the page ends on a `brand-strong` band. Separate content with space, lines, and these backgrounds before reaching for another bordered card.
-- Below `md`, the navigation links and buttons move into a menu.
+- Below `md`, the navigation links and buttons move into a menu. Once the hero button is out of view, a short register button takes the place of the club name in the bar.
 - Calls to action use `CtaLink` with `primary` (`brand-strong` fill) and `secondary` (bordered white) variants, or `inverse` and `inverse-outline` on the `brand-strong` band. Registering interest is the primary action everywhere, including the footer. Touch targets are at least 44px on mobile.
 - Sections start with `SectionHeading`, a short sentence-case label above a serif heading.
 - [`Brand`](src/components/brand.tsx) shows the wordmark and club name, and `StartupLogo` shows a startup's logo in a bordered tile. Use `cover` only for logos with wide empty margins, because it crops, and `bleed` for full-bleed dark square logos. The favicon is the "T" of the wordmark.
