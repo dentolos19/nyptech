@@ -41,8 +41,7 @@ secure:
 plan *args:
     bun x alchemy plan --stage {{ quote(stage) }} {{ args }}
 
-# Reports resources changed outside Alchemy and exits 2 when it finds any. It never repairs: add --repair to do that.
-drift *args:
+drift *args: install
     bun x alchemy drift --stage {{ quote(stage) }} --no-input {{ args }}
 
 deploy *args: install

@@ -6,7 +6,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@fontsource-variable/fraunces": "^5.3.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@tailwindcss/vite": "^4.3.5",
@@ -24,11 +24,9 @@
   "devDependencies": {
     "@alchemy.run/cloudflare": "2.0.0-beta.88",
     "@alchemy.run/frontend-frameworks": "2.0.0-beta.88",
-    "@cloudflare/workers-types": "^5.20261201.1",
     "@effect/platform-bun": "~4.2.0",
     "@tanstack/router-cli": "^1.168.0",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
@@ -36,9 +34,6 @@
     "effect": "~4.2.0",
     "shadcn": "^4.23.1",
     "vite": "^8.4.0"
-  },
-  "overrides": {
-    "postcss-selector-parser": "7.1.6"
   },
   "patchedDependencies": {
     "@alchemy.run/cloudflare@2.0.0-beta.88": "patches/@alchemy.run%2Fcloudflare@2.0.0-beta.88.patch"

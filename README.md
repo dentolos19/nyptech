@@ -29,7 +29,7 @@ The site is a single animated landing page built with TanStack Start and served 
 
 ### Prerequisites
 
-- [Bun](https://bun.sh) 1.4 or newer
+- [Bun](https://bun.sh) 1.5 or newer
 - [Node.js](https://nodejs.org) 22.23 or newer
 - [Just](https://just.systems)
 

@@ -55,8 +55,6 @@ export const App = Cloudflare.Website.Vite(
   }),
 );
 
-export type AppEnv = Cloudflare.InferEnv<typeof App>;
-
 export default Alchemy.Stack(
   "NypTech",
   {

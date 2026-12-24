@@ -11,7 +11,7 @@ This guide covers what goes beyond the [README Setup](../../README.md#setup): th
 
 ## Bindings
 
-The app has no bindings or secrets. When it needs one, declare it on the Worker's `env` in `alchemy.run.ts` and read it with `import { env } from "cloudflare:workers"`. [`src/worker-env.ts`](../../src/worker-env.ts) types `env` from the stack, so there is no generated types file.
+The app has no bindings or secrets. When it needs one, declare it on the Worker's `env` in `alchemy.run.ts` and read it with `import { env } from "cloudflare:workers"`. Type `env` from the stack in `src/worker-env.ts`, as Pennywise does, so there is no generated types file.
 
 ## Checks
 
