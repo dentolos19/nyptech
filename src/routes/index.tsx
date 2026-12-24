@@ -6,6 +6,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Brand } from "#/components/brand";
 import { Accordion, AccordionItem } from "#/components/ui/accordion";
 import { Popover, PopoverContent, PopoverTrigger } from "#/components/ui/popover";
+import { homeHead } from "#/lib/seo";
 import { cn } from "#/lib/utils";
 
 import {
@@ -18,7 +19,7 @@ import {
   SketchUnderline,
 } from "./-components/sketch";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/")({ component: Home, head: homeHead });
 
 // ── Content ──────────────────────────────────────────────────────────────────
 
