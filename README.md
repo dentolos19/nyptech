@@ -4,8 +4,6 @@
 
 NYPTech is the public website of NYP Technopreneurship, the student-led entrepreneurship community at Nanyang Polytechnic, at [nyptech.club](https://nyptech.club). It introduces the club to students, showcases startups from its community, and points them to the interest form and its social channels.
 
-The site is a single animated landing page built with TanStack Start and served from a Cloudflare Worker, with its content defined as constants in [`src/routes/index.tsx`](src/routes/index.tsx).
-
 ## Features
 
 - **Hero**: A headline with calls to action to register interest or browse the startups.
@@ -35,7 +33,7 @@ The site is a single animated landing page built with TanStack Start and served 
 
 ### Setup
 
-1. Run `just setup` to install packages and generate the route tree.
+1. Run `just setup` to install packages.
 
    ```sh
    just setup
