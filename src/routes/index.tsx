@@ -4,10 +4,19 @@ import { motion, type MotionValue, useMotionValueEvent, useReducedMotion, useScr
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { Brand } from "#/components/brand";
-import { IconRocket, Reveal, SketchCheck, SketchCircle, SketchClimb, SketchUnderline } from "#/components/sketch";
 import { Accordion, AccordionItem } from "#/components/ui/accordion";
 import { Popover, PopoverContent, PopoverTrigger } from "#/components/ui/popover";
 import { cn } from "#/lib/utils";
+
+import {
+  EASE,
+  IconRocket,
+  Reveal,
+  SketchCheck,
+  SketchCircle,
+  SketchClimb,
+  SketchUnderline,
+} from "./-components/sketch";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -50,10 +59,37 @@ const PERSONAS = [
   },
 ];
 
-const STORIES: { startup: string; icon: string; bleed?: boolean; title: string; story: string; outcome: string }[] = [
+type StartupBrand = {
+  logo: string;
+  url: string;
+  /** Fills the tile and crops the wide, empty margins some logos have. */
+  cover?: boolean;
+  /** Removes the padding around a dark logo that reaches its own edges. */
+  bleed?: boolean;
+};
+
+/** Every community startup by name, in the order the logo grid shows them. */
+const BRANDS: Record<string, StartupBrand> = {
+  AirQueue: { logo: "/assets/startups/airqueue.svg", url: "https://airqueue.app/" },
+  AkitaVault: { logo: "/assets/startups/akitavault.svg", url: "https://akitavault.com/", cover: true },
+  "AM Digiparts": { logo: "/assets/startups/amdigiparts.svg", url: "https://www.amdigiparts.com/" },
+  ArchAIve: { logo: "/assets/startups/archaive.svg", url: "https://archaiveapp.com/" },
+  Bihance: { logo: "/assets/startups/bihance.png", url: "https://bihance.app/", bleed: true },
+  Camoji: { logo: "/assets/startups/camoji.svg", url: "https://camoji.io/" },
+  Initiate: { logo: "/assets/startups/initiate.svg", url: "https://initiate.global/" },
+  "Keypiece AI": { logo: "/assets/startups/keypiece.svg", url: "https://www.keypiece.ai/" },
+  NetVet: { logo: "/assets/startups/netvet.svg", url: "https://netvet.io/", cover: true },
+  OneLLM: { logo: "/assets/startups/onellm.png", url: "https://onellm.dev/" },
+  ProcoLink: { logo: "/assets/startups/procolink.png", url: "https://proco.link/", bleed: true },
+  Virage: { logo: "/assets/startups/virage.png", url: "https://virage.app/" },
+  Proton: { logo: "/assets/startups/proton.svg", url: "https://proton.me/" },
+  SparkJob: { logo: "/assets/startups/sparkjob.svg", url: "https://sparkjob.app/" },
+  Tyllage: { logo: "/assets/startups/tyllage.svg", url: "https://tyllage.com/" },
+};
+
+const STORIES = [
   {
     startup: "Virage",
-    icon: "/assets/startups/virage.png",
     title: "From final-year project to scam defense.",
     story:
       "Inspired by digital-skills work with seniors, the team built realistic AI voice-scam simulations that make cybersecurity training more practical and memorable.",
@@ -61,8 +97,6 @@ const STORIES: { startup: string; icon: string; bleed?: boolean; title: string; 
   },
   {
     startup: "ProcoLink",
-    icon: "/assets/startups/procolink.png",
-    bleed: true,
     title: "Turning AI support into a real business.",
     story:
       "What began as a final-year project became a registered company. Its flagship product, AIRES, gives teams a human-like AI helpdesk for IT operations.",
@@ -70,7 +104,6 @@ const STORIES: { startup: string; icon: string; bleed?: boolean; title: string; 
   },
   {
     startup: "AM Digiparts",
-    icon: "/assets/startups/amdigiparts.svg",
     title: "Making physical catalogues searchable.",
     story:
       "Built around a motorcycle retailer's daily search problem, the team used OCR and analytics to turn printed catalogues into a fast, searchable parts platform.",
@@ -78,24 +111,14 @@ const STORIES: { startup: string; icon: string; bleed?: boolean; title: string; 
   },
 ];
 
-const STARTUPS: {
-  name: string;
-  category: string;
-  blurb: string;
-  metric: string;
-  image?: string;
-  bleed?: boolean;
-  isMilestone?: boolean;
-  url?: string;
-}[] = [
+// The last one stands for the rest of the community, so it has no brand of its own and shows every logo.
+const STARTUPS = [
   {
     name: "Virage",
     category: "Cybersecurity",
     blurb:
       "An AI-powered vishing simulation platform that helps organizations and communities recognize scam calls through realistic, localized training.",
     metric: "Build vigilance. Combat vishing.",
-    image: "/assets/startups/virage.png",
-    url: "https://virage.app/",
   },
   {
     name: "Camoji",
@@ -103,8 +126,6 @@ const STARTUPS: {
     blurb:
       "An event contact-capture platform that uses QR codes and business-card scanning to manage registration, check-in, and follow-up.",
     metric: "From event sign-up to meaningful follow-up.",
-    image: "/assets/startups/camoji.svg",
-    url: "https://camoji.io/",
   },
   {
     name: "AM Digiparts",
@@ -112,8 +133,6 @@ const STARTUPS: {
     blurb:
       "An OCR and analytics platform that converts printed motorcycle-parts catalogues into searchable data, helping repair teams find parts in seconds.",
     metric: "16% productivity gain in its first industry pilot.",
-    image: "/assets/startups/amdigiparts.svg",
-    url: "https://www.amdigiparts.com/",
   },
   {
     name: "ProcoLink",
@@ -121,9 +140,6 @@ const STARTUPS: {
     blurb:
       "A suite of AI tools for customer support and sales. Its AIRES helpdesk supports IT operations and system administration with human-like assistance.",
     metric: "A registered company built from an NYP final-year project.",
-    image: "/assets/startups/procolink.png",
-    bleed: true,
-    url: "https://proco.link/",
   },
   {
     name: "And More",
@@ -131,27 +147,7 @@ const STARTUPS: {
     blurb:
       "Beyond the featured portfolio, NYP students are building ventures across AI, event technology, productivity, digital trade, and community impact.",
     metric: "A growing network of builders, prototypes, and founders.",
-    isMilestone: true,
   },
-];
-
-// `cover` fills the tile and crops the wide empty margins some logos have; `bleed` removes padding for dark full-bleed marks.
-const STARTUP_LOGOS: { name: string; src: string; url: string; cover?: boolean; bleed?: boolean }[] = [
-  { name: "AirQueue", src: "/assets/startups/airqueue.svg", url: "https://airqueue.app/" },
-  { name: "AkitaVault", src: "/assets/startups/akitavault.svg", url: "https://akitavault.com/", cover: true },
-  { name: "AM Digiparts", src: "/assets/startups/amdigiparts.svg", url: "https://www.amdigiparts.com/" },
-  { name: "ArchAIve", src: "/assets/startups/archaive.svg", url: "https://archaiveapp.com/" },
-  { name: "Bihance", src: "/assets/startups/bihance.png", url: "https://bihance.app/", bleed: true },
-  { name: "Camoji", src: "/assets/startups/camoji.svg", url: "https://camoji.io/" },
-  { name: "Initiate", src: "/assets/startups/initiate.svg", url: "https://initiate.global/" },
-  { name: "Keypiece AI", src: "/assets/startups/keypiece.svg", url: "https://www.keypiece.ai/" },
-  { name: "NetVet", src: "/assets/startups/netvet.svg", url: "https://netvet.io/", cover: true },
-  { name: "OneLLM", src: "/assets/startups/onellm.png", url: "https://onellm.dev/" },
-  { name: "ProcoLink", src: "/assets/startups/procolink.png", url: "https://proco.link/", bleed: true },
-  { name: "Virage", src: "/assets/startups/virage.png", url: "https://virage.app/" },
-  { name: "Proton", src: "/assets/startups/proton.svg", url: "https://proton.me/" },
-  { name: "SparkJob", src: "/assets/startups/sparkjob.svg", url: "https://sparkjob.app/" },
-  { name: "Tyllage", src: "/assets/startups/tyllage.svg", url: "https://tyllage.com/" },
 ];
 
 const FAQS: { q: string; a: string; contact?: string }[] = [
@@ -296,7 +292,7 @@ function NavLink({ href, label }: { href: string; label: string }) {
           vectorEffect="non-scaling-stroke"
           initial={false}
           animate={{ pathLength: active ? 1 : 0, opacity: active ? 1 : 0 }}
-          transition={{ duration: reduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduced ? 0 : 0.35, ease: EASE }}
         />
       </svg>
     </span>
@@ -413,17 +409,16 @@ function Navbar() {
 const RISE = "animate-in fade-in slide-in-from-bottom-5 fill-mode-both duration-700 ease-out";
 
 // Community logos stuck around the headline on wide screens, and in a row under the buttons elsewhere.
-const STICKERS: { src: string; bleed?: boolean; className: string }[] = [
-  { src: "/assets/startups/virage.png", className: "xl:top-[20%] xl:left-[7%] xl:-rotate-8 delay-300" },
-  { src: "/assets/startups/keypiece.svg", className: "xl:top-[44%] xl:left-[2.5%] xl:rotate-5 delay-500" },
+const STICKERS = [
+  { name: "Virage", className: "xl:top-[20%] xl:left-[7%] xl:-rotate-8 delay-300" },
+  { name: "Keypiece AI", className: "xl:top-[44%] xl:left-[2.5%] xl:rotate-5 delay-500" },
   {
-    src: "/assets/startups/procolink.png",
-    bleed: true,
+    name: "ProcoLink",
     className: "xl:top-[67%] xl:left-[10%] xl:-rotate-4 delay-700",
   },
-  { src: "/assets/startups/camoji.svg", className: "xl:top-[17%] xl:right-[5%] xl:rotate-7 delay-400" },
-  { src: "/assets/startups/amdigiparts.svg", className: "xl:top-[45%] xl:right-[2%] xl:-rotate-6 delay-600" },
-  { src: "/assets/startups/airqueue.svg", className: "xl:top-[68%] xl:right-[9%] xl:rotate-4 delay-800" },
+  { name: "Camoji", className: "xl:top-[17%] xl:right-[5%] xl:rotate-7 delay-400" },
+  { name: "AM Digiparts", className: "xl:top-[45%] xl:right-[2%] xl:-rotate-6 delay-600" },
+  { name: "AirQueue", className: "xl:top-[68%] xl:right-[9%] xl:rotate-4 delay-800" },
 ];
 
 function Hero() {
@@ -477,12 +472,12 @@ function Hero() {
       <div aria-hidden="true" className="mt-10 flex justify-center gap-2.5 max-[380px]:gap-1.5 xl:mt-0 xl:block">
         {STICKERS.map((s) => (
           <StartupLogo
-            key={s.src}
-            src={s.src}
-            bleed={s.bleed}
+            key={s.name}
+            name={s.name}
+            decorative
             className={cn(
               "size-12 animate-in duration-500 ease-out fill-mode-both zoom-in-50 fade-in max-[380px]:size-10 xl:absolute xl:size-22 xl:rounded-2xl xl:shadow-sm",
-              !s.bleed && "xl:p-2",
+              !BRANDS[s.name].bleed && "xl:p-2",
               s.className,
             )}
           />
@@ -529,7 +524,7 @@ function GrowthSketch() {
             initial={{ pathLength: 0 }}
             whileInView={{ pathLength: 1 }}
             viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: reduced ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduced ? 0 : 1.1, ease: EASE }}
           />
           <path
             d="M240 47l18 3-9 16"
@@ -577,9 +572,7 @@ function ProgramOverview() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <div>
-            <GrowthSketch />
-          </div>
+          <GrowthSketch />
         </Reveal>
       </div>
 
@@ -687,7 +680,7 @@ function SuccessStories() {
           <Reveal key={s.startup} delay={i * 0.1} className="h-full md:px-8 md:first:pl-0 md:last:pr-0">
             <article className="flex h-full flex-col">
               <div className="flex items-center gap-3">
-                <StartupLogo name={s.startup} src={s.icon} bleed={s.bleed} className="size-12" />
+                <StartupLogo name={s.startup} className="size-12" />
                 <p className="font-semibold text-foreground">{s.startup}</p>
               </div>
               <h3 className="mt-6 font-serif text-2xl leading-tight font-medium text-balance text-foreground">
@@ -708,18 +701,15 @@ function SuccessStories() {
 // ── Startups showcase ────────────────────────────────────────────────────────
 
 function StartupLogo({
-  bleed = false,
   className,
-  cover = false,
+  decorative = false,
   name,
-  src,
 }: {
-  bleed?: boolean;
-  className?: string;
-  cover?: boolean;
-  name?: string;
-  src: string;
+  className: string;
+  decorative?: boolean;
+  name: string;
 }) {
+  const { bleed, cover, logo } = BRANDS[name];
   return (
     <span
       className={cn(
@@ -729,9 +719,9 @@ function StartupLogo({
       )}
     >
       <img
-        loading={name ? "lazy" : undefined}
-        src={src}
-        alt={name ? `${name} logo` : ""}
+        loading={decorative ? undefined : "lazy"}
+        src={logo}
+        alt={decorative ? "" : `${name} logo`}
         className={cn(
           "size-full",
           bleed && "object-cover",
@@ -743,24 +733,21 @@ function StartupLogo({
   );
 }
 
-function StartupLogoGrid({ className }: { className?: string }) {
+function StartupLogoGrid({ className }: { className: string }) {
   return (
     <ul className={cn("grid grid-cols-3 gap-3 sm:grid-cols-5", className)}>
-      {STARTUP_LOGOS.map((logo) => (
-        <li key={logo.name}>
+      {Object.entries(BRANDS).map(([name, { bleed, url }]) => (
+        <li key={name}>
           <a
-            href={logo.url}
+            href={url}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Visit ${logo.name}`}
+            aria-label={`Visit ${name}`}
             className="block rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
           >
             <StartupLogo
-              name={logo.name}
-              src={logo.src}
-              cover={logo.cover}
-              bleed={logo.bleed}
-              className={cn("aspect-square size-auto w-full sm:aspect-auto sm:h-20", !logo.bleed && "p-1.5")}
+              name={name}
+              className={cn("aspect-square size-auto w-full sm:aspect-auto sm:h-20", !bleed && "p-1.5")}
             />
           </a>
         </li>
@@ -831,6 +818,7 @@ function PinnedStartups({ className }: { className?: string }) {
   };
 
   const current = STARTUPS[active];
+  const brand: StartupBrand | undefined = BRANDS[current.name];
 
   return (
     <div ref={trackRef} className={cn("relative h-[340vh]", className)}>
@@ -857,34 +845,25 @@ function PinnedStartups({ className }: { className?: string }) {
             key={active}
             initial={hasMounted.current ? { opacity: 0, y: 8 } : false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: EASE }}
             className="flex min-h-[29rem] min-w-0 flex-col items-start rounded-2xl border border-border bg-background p-8 lg:p-10"
           >
-            {current.image && (
-              <StartupLogo
-                name={current.name}
-                src={current.image}
-                bleed={current.bleed}
-                className="mb-6 size-24 rounded-2xl"
-              />
-            )}
+            {brand && <StartupLogo name={current.name} className="mb-6 size-24 rounded-2xl" />}
             <p className="text-sm font-medium text-brand-strong">{current.category}</p>
             <h3 className="mt-3 font-serif text-4xl font-medium text-foreground">{current.name}</h3>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground lg:text-lg">{current.blurb}</p>
-            {current.isMilestone ? (
+            {brand ? (
+              <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+                <p className="max-w-sm text-sm font-semibold text-brand-strong">{current.metric}</p>
+                <CtaLink href={brand.url} external variant="secondary" arrow className="shrink-0">
+                  Visit {current.name}
+                </CtaLink>
+              </div>
+            ) : (
               <>
                 <p className="mt-4 text-sm font-semibold text-brand-strong">{current.metric}</p>
                 <StartupLogoGrid className="mt-7 w-full" />
               </>
-            ) : (
-              <div className="mt-auto flex w-full flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
-                <p className="max-w-sm text-sm font-semibold text-brand-strong">{current.metric}</p>
-                {current.url && (
-                  <CtaLink href={current.url} external variant="secondary" arrow className="shrink-0">
-                    Visit {current.name}
-                  </CtaLink>
-                )}
-              </div>
             )}
           </motion.article>
         </div>
@@ -900,29 +879,32 @@ function StackedStartups({ className }: { className?: string }) {
         <StartupsHeading />
       </Reveal>
       <div className="mt-10 grid gap-4">
-        {STARTUPS.map((s) => (
-          <Reveal key={s.name}>
-            <article className="flex flex-col gap-5 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-start md:px-8 md:py-7">
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-4">
-                  {s.image && <StartupLogo name={s.name} src={s.image} bleed={s.bleed} className="size-16" />}
-                  <div>
-                    <p className="text-sm font-medium text-brand-strong">{s.category}</p>
-                    <h3 className="mt-1 font-serif text-3xl leading-tight font-medium text-foreground">{s.name}</h3>
+        {STARTUPS.map((s) => {
+          const brand: StartupBrand | undefined = BRANDS[s.name];
+          return (
+            <Reveal key={s.name}>
+              <article className="flex flex-col gap-5 rounded-2xl border border-border bg-background p-6 sm:flex-row sm:items-start md:px-8 md:py-7">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-4">
+                    {brand && <StartupLogo name={s.name} className="size-16" />}
+                    <div>
+                      <p className="text-sm font-medium text-brand-strong">{s.category}</p>
+                      <h3 className="mt-1 font-serif text-3xl leading-tight font-medium text-foreground">{s.name}</h3>
+                    </div>
                   </div>
+                  <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{s.blurb}</p>
+                  <p className="mt-3 text-sm font-semibold text-brand-strong">{s.metric}</p>
+                  {!brand && <StartupLogoGrid className="mt-6 max-w-xl" />}
                 </div>
-                <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{s.blurb}</p>
-                <p className="mt-3 text-sm font-semibold text-brand-strong">{s.metric}</p>
-                {s.isMilestone && <StartupLogoGrid className="mt-6 max-w-xl" />}
-              </div>
-              {s.url && (
-                <CtaLink href={s.url} external variant="secondary" arrow className="shrink-0 sm:self-center">
-                  Visit {s.name}
-                </CtaLink>
-              )}
-            </article>
-          </Reveal>
-        ))}
+                {brand && (
+                  <CtaLink href={brand.url} external variant="secondary" arrow className="shrink-0 sm:self-center">
+                    Visit {s.name}
+                  </CtaLink>
+                )}
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
     </div>
   );
@@ -956,24 +938,22 @@ function Faq() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div>
-            <Accordion>
-              {FAQS.map((f, i) => (
-                <AccordionItem key={i} value={`faq-${i}`} question={f.q}>
-                  {f.a}
-                  {f.contact && (
-                    <>
-                      {" "}
-                      <a href={CONTACT_URL} className={TEXT_LINK}>
-                        {f.contact}
-                      </a>
-                      .
-                    </>
-                  )}
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
+          <Accordion>
+            {FAQS.map((f, i) => (
+              <AccordionItem key={i} value={`faq-${i}`} question={f.q}>
+                {f.a}
+                {f.contact && (
+                  <>
+                    {" "}
+                    <a href={CONTACT_URL} className={TEXT_LINK}>
+                      {f.contact}
+                    </a>
+                    .
+                  </>
+                )}
+              </AccordionItem>
+            ))}
+          </Accordion>
         </Reveal>
       </div>
     </SectionShell>
@@ -1045,13 +1025,7 @@ function Footer() {
             </nav>
             <div className="flex flex-col gap-3">
               <p className="text-sm font-semibold text-foreground">Get Started</p>
-              <CtaLink
-                href={JOIN_URL}
-                external
-                variant="primary"
-                arrow
-                className="w-fit px-4 py-2 text-[13px] md:min-h-10"
-              >
+              <CtaLink href={JOIN_URL} external arrow className="w-fit px-4 py-2 text-[13px] md:min-h-10">
                 Register Your Interest
               </CtaLink>
               <a

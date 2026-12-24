@@ -1,7 +1,5 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
-import ThemeProvider from "#/components/theme-provider";
-
 import appCss from "#/styles.css?url";
 
 const SITE_URL = "https://nyptech.club";
@@ -44,12 +42,12 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: ({ children }) => (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body className={"antialiased"}>
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
         <Scripts />
       </body>
     </html>

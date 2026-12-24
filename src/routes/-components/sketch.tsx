@@ -3,6 +3,9 @@ import type { ReactNode } from "react";
 
 import { cn } from "#/lib/utils";
 
+/** The easing of every entrance. It starts fast and settles slowly. */
+export const EASE = [0.22, 1, 0.36, 1] as const;
+
 // ── Scroll reveal ────────────────────────────────────────────────────────────
 // Fade + rise as the element scrolls into view. With reduced motion it appears at once. `initial` stays the same either
 // way, because the server cannot know the preference and a different first render breaks hydration.
@@ -10,21 +13,19 @@ import { cn } from "#/lib/utils";
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
   className,
 }: {
   children: ReactNode;
   delay?: number;
-  y?: number;
   className?: string;
 }) {
   const reduced = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={reduced ? { duration: 0 } : { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduced ? { duration: 0 } : { duration: 0.6, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -37,16 +38,14 @@ export function Reveal({
 
 function DrawPath({
   d,
-  delay = 0,
-  duration = 0.9,
-  strokeWidth = 3,
-  className,
+  delay,
+  duration,
+  strokeWidth,
 }: {
   d: string;
-  delay?: number;
-  duration?: number;
-  strokeWidth?: number;
-  className?: string;
+  delay: number;
+  duration: number;
+  strokeWidth: number;
 }) {
   const reduced = useReducedMotion();
   return (
@@ -57,11 +56,10 @@ function DrawPath({
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className}
       initial={{ pathLength: 0 }}
       whileInView={{ pathLength: 1 }}
       viewport={{ once: true, amount: 0.6 }}
-      transition={reduced ? { duration: 0 } : { duration, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduced ? { duration: 0 } : { duration, delay, ease: EASE }}
     />
   );
 }
@@ -69,15 +67,7 @@ function DrawPath({
 // ── Decorative hand-drawn accents ────────────────────────────────────────────
 
 /** Wavy marker underline that draws on when seen. Place absolutely under a word. */
-export function SketchUnderline({
-  className,
-  delay = 0.15,
-  strokeWidth = 4,
-}: {
-  className?: string;
-  delay?: number;
-  strokeWidth?: number;
-}) {
+export function SketchUnderline({ className, delay = 0.15 }: { className: string; delay?: number }) {
   return (
     <svg
       viewBox="0 0 200 14"
@@ -86,13 +76,13 @@ export function SketchUnderline({
       aria-hidden="true"
       className={cn("text-brand", className)}
     >
-      <DrawPath d="M3 9C36 3 64 11 98 6c30-4 64 6 99 1" delay={delay} duration={0.8} strokeWidth={strokeWidth} />
+      <DrawPath d="M3 9C36 3 64 11 98 6c30-4 64 6 99 1" delay={delay} duration={0.8} strokeWidth={4} />
     </svg>
   );
 }
 
 /** Loose hand-drawn ellipse to circle a word. Stretches to the size it is given. */
-export function SketchCircle({ className, delay = 0.2 }: { className?: string; delay?: number }) {
+export function SketchCircle({ className }: { className: string }) {
   return (
     <svg
       viewBox="0 0 220 90"
@@ -103,7 +93,7 @@ export function SketchCircle({ className, delay = 0.2 }: { className?: string; d
     >
       <DrawPath
         d="M128 7c-40-6-92-2-112 18-18 18-6 41 30 51 39 11 110 9 150-9 30-14 26-40-8-54-20-8-46-11-70-11"
-        delay={delay}
+        delay={0.2}
         duration={1}
         strokeWidth={3}
       />
@@ -112,7 +102,7 @@ export function SketchCircle({ className, delay = 0.2 }: { className?: string; d
 }
 
 /** Hand-drawn line that climbs through four evenly spaced steps. Stretches to the size it is given. */
-export function SketchClimb({ className }: { className?: string }) {
+export function SketchClimb({ className }: { className: string }) {
   return (
     <svg
       viewBox="0 0 75 112"
@@ -133,7 +123,7 @@ export function SketchClimb({ className }: { className?: string }) {
 }
 
 /** Hand-drawn check tick. */
-export function SketchCheck({ className }: { className?: string }) {
+export function SketchCheck({ className }: { className: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cn("text-brand", className)}>
       <path
@@ -148,7 +138,7 @@ export function SketchCheck({ className }: { className?: string }) {
 }
 
 /** Hand-drawn rocket. */
-export function IconRocket({ className }: { className?: string }) {
+export function IconRocket({ className }: { className: string }) {
   return (
     <svg
       viewBox="0 0 48 48"
