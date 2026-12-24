@@ -82,7 +82,6 @@ const BRANDS: Record<string, StartupBrand> = {
   OneLLM: { logo: "/assets/startups/onellm.png", url: "https://onellm.dev/" },
   ProcoLink: { logo: "/assets/startups/procolink.png", url: "https://proco.link/", bleed: true },
   Virage: { logo: "/assets/startups/virage.png", url: "https://virage.app/" },
-  Proton: { logo: "/assets/startups/proton.svg", url: "https://proton.me/" },
   SparkJob: { logo: "/assets/startups/sparkjob.svg", url: "https://sparkjob.app/" },
   Tyllage: { logo: "/assets/startups/tyllage.svg", url: "https://tyllage.com/" },
 };
