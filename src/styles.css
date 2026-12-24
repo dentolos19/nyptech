@@ -110,7 +110,7 @@
   }
 }
 
-/* FAQ accordion panel — animates open/closed using Base UI's exposed height */
+/* The FAQ panel opens and closes to the height that Base UI measures. */
 .faq-panel {
   overflow: hidden;
   height: var(--accordion-panel-height);

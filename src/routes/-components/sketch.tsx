@@ -6,7 +6,6 @@ import { cn } from "#/lib/utils";
 /** The easing of every entrance. It starts fast and settles slowly. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-// ── Scroll reveal ────────────────────────────────────────────────────────────
 // Fade + rise as the element scrolls into view. With reduced motion it appears at once. `initial` stays the same either
 // way, because the server cannot know the preference and a different first render breaks hydration.
 
@@ -33,7 +32,6 @@ export function Reveal({
   );
 }
 
-// ── Draw-on primitive ────────────────────────────────────────────────────────
 // A path that "draws itself" when scrolled into view.
 
 function DrawPath({
@@ -63,8 +61,6 @@ function DrawPath({
     />
   );
 }
-
-// ── Decorative hand-drawn accents ────────────────────────────────────────────
 
 /** Wavy marker underline that draws on when seen. Place absolutely under a word. */
 export function SketchUnderline({ className, delay = 0.15 }: { className: string; delay?: number }) {

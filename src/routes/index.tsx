@@ -21,8 +21,6 @@ import {
 
 export const Route = createFileRoute("/")({ component: Home, head: homeHead });
 
-// ── Content ──────────────────────────────────────────────────────────────────
-
 const CONTACT_EMAIL = "nyptechnopreneurs@gmail.com";
 const CONTACT_URL = `mailto:${CONTACT_EMAIL}`;
 const JOIN_URL = "https://nyptech.fillout.com/t/gFof1XTvNrus";
@@ -188,12 +186,10 @@ const SOCIALS = [
   { name: "Telegram", icon: "/assets/icons/telegram.svg", href: "https://go.nyptech.club/telegram" },
 ];
 
-// ── Shared primitives ─────────────────────────────────────────────────────────
-
 type CtaVariant = "primary" | "secondary" | "inverse" | "inverse-outline";
 
 const CTA_BASE =
-  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-all duration-200 active:translate-y-px";
+  "group inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition duration-200 active:translate-y-px";
 
 const CTA_VARIANTS: Record<CtaVariant, string> = {
   primary: "bg-brand-strong text-brand-foreground shadow-sm hover:brightness-90 hover:shadow-md",
@@ -256,8 +252,6 @@ function SectionShell({ id, children, className }: { id?: string; children: Reac
     </section>
   );
 }
-
-// ── Navbar ─────────────────────────────────────────────────────────────────────
 
 // A nav link that draws a loose hand-drawn underline beneath itself on hover or
 // keyboard focus (and un-draws on leave/blur), matching the site's SketchUnderline.
@@ -361,14 +355,14 @@ function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b bg-background px-6 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 border-b bg-background px-6 transition-colors duration-300",
         scrolled ? "border-border" : "border-transparent",
       )}
     >
       <nav
         aria-label="Main"
         className={cn(
-          "mx-auto flex max-w-6xl items-center justify-between transition-all duration-300",
+          "mx-auto flex max-w-6xl items-center justify-between transition-[height] duration-300",
           scrolled ? "h-14" : "h-16",
         )}
       >
@@ -402,8 +396,6 @@ function Navbar() {
     </header>
   );
 }
-
-// ── Hero ─────────────────────────────────────────────────────────────────────
 
 // The hero enters with CSS instead of Motion, so it shows before the scripts load.
 const RISE = "animate-in fade-in slide-in-from-bottom-5 fill-mode-both duration-700 ease-out";
@@ -487,8 +479,6 @@ function Hero() {
   );
 }
 
-// ── Trust band ─────────────────────────────────────────────────────────────────
-
 function TrustBand() {
   return (
     <section className="px-6 pb-12">
@@ -503,8 +493,6 @@ function TrustBand() {
     </section>
   );
 }
-
-// ── Program overview ─────────────────────────────────────────────────────────
 
 function GrowthSketch() {
   const reduced = useReducedMotion();
@@ -594,8 +582,6 @@ function ProgramOverview() {
   );
 }
 
-// ── Who should apply ─────────────────────────────────────────────────────────
-
 function WhoShouldApply() {
   const dont = ["a finished product", "a technical co-founder", "prior experience", "a perfect idea"];
   const need = [
@@ -664,8 +650,6 @@ function WhoShouldApply() {
   );
 }
 
-// ── Startup stories ─────────────────────────────────────────────────────────
-
 function SuccessStories() {
   return (
     <SectionShell id="stories" className="bg-muted">
@@ -697,8 +681,6 @@ function SuccessStories() {
     </SectionShell>
   );
 }
-
-// ── Startups showcase ────────────────────────────────────────────────────────
 
 function StartupLogo({
   className,
@@ -920,8 +902,6 @@ function StartupsShowcase() {
   );
 }
 
-// ── FAQ ────────────────────────────────────────────────────────────────────────
-
 function Faq() {
   return (
     <SectionShell id="faq">
@@ -960,8 +940,6 @@ function Faq() {
   );
 }
 
-// ── Final CTA ─────────────────────────────────────────────────────────────────
-
 function FinalCta() {
   return (
     <section
@@ -995,8 +973,6 @@ function FinalCta() {
     </section>
   );
 }
-
-// ── Footer ─────────────────────────────────────────────────────────────────────
 
 function Footer() {
   return (
@@ -1060,8 +1036,6 @@ function Footer() {
     </footer>
   );
 }
-
-// ── Page ───────────────────────────────────────────────────────────────────────
 
 function Home() {
   return (
