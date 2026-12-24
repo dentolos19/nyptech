@@ -24,6 +24,13 @@ const STATS = [
   { value: "2", label: "Flagship Events" },
 ];
 
+const OFFERINGS = [
+  { name: "Workshops", body: "Explore problems, test ideas, and learn by building." },
+  { name: "Founder conversations", body: "Talk with founders about building a startup." },
+  { name: "Community events", body: "Meet other student builders and share your ideas." },
+  { name: "Funding guidance", body: "Learn about grants and funding opportunities." },
+];
+
 const PERSONAS = [
   {
     tag: "Explorer",
@@ -147,7 +154,7 @@ const STARTUP_LOGOS: { name: string; src: string; url: string; cover?: boolean; 
   { name: "Tyllage", src: "/assets/startups/tyllage.svg", url: "https://tyllage.com/" },
 ];
 
-const FAQS = [
+const FAQS: { q: string; a: string; contact?: string }[] = [
   {
     q: "Who can apply?",
     a: "NYP Technopreneurship is a student community at Nanyang Polytechnic. Its activities are for students exploring entrepreneurship, from first ideas to early ventures.",
@@ -158,7 +165,8 @@ const FAQS = [
   },
   {
     q: "Does it cost anything? Do you take equity?",
-    a: "Fees and equity terms are not published here. Contact the club for the latest details.",
+    a: "Fees and equity terms are not published here.",
+    contact: "Email the club for the latest details",
   },
   {
     q: "What do I actually walk away with?",
@@ -166,7 +174,8 @@ const FAQS = [
   },
   {
     q: "Can I apply with just an idea and no team?",
-    a: "Reach out with your idea. The club can share the current ways to get involved and connect you with its builder community.",
+    a: "The club can share the current ways to get involved and connect you with its builder community.",
+    contact: "Email the club with your idea",
   },
 ];
 
@@ -197,6 +206,8 @@ const CTA_VARIANTS: Record<CtaVariant, string> = {
   "inverse-outline": "border border-brand-foreground/60 text-brand-foreground hover:bg-brand-foreground/10",
 };
 
+const TEXT_LINK = "rounded-sm font-medium text-brand-strong underline underline-offset-4 hover:text-foreground";
+
 function CtaLink({
   href,
   children,
@@ -204,6 +215,7 @@ function CtaLink({
   external = false,
   arrow = false,
   className,
+  label,
   onClick,
 }: {
   href: string;
@@ -212,11 +224,13 @@ function CtaLink({
   external?: boolean;
   arrow?: boolean;
   className?: string;
+  label?: string;
   onClick?: () => void;
 }) {
   return (
     <a
       href={href}
+      aria-label={label}
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
       onClick={onClick}
@@ -335,9 +349,14 @@ function MobileMenu() {
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  // On phones, a register button takes the place of the club's name once the hero's own button is out of view.
+  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      setPastHero(window.scrollY > 440);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -358,7 +377,7 @@ function Navbar() {
         )}
       >
         <a href="#top" className="flex min-h-11 items-center">
-          <Brand />
+          <Brand compact={pastHero} />
         </a>
 
         <div className="hidden items-center gap-7 md:flex">
@@ -370,7 +389,19 @@ function Navbar() {
         <CtaLink href={JOIN_URL} external className="hidden min-h-10 px-4 py-2 text-[13px] md:inline-flex">
           Register Your Interest
         </CtaLink>
-        <MobileMenu />
+        <div className="flex items-center gap-3 md:hidden">
+          {pastHero && (
+            <CtaLink
+              href={JOIN_URL}
+              external
+              label="Register Your Interest"
+              className="animate-in px-4 py-2 text-[13px] duration-200 fade-in"
+            >
+              Register
+            </CtaLink>
+          )}
+          <MobileMenu />
+        </div>
       </nav>
     </header>
   );
@@ -539,11 +570,7 @@ function ProgramOverview() {
               NYP Technopreneurship is where students explore the startup world by building, testing, and sharing ideas
               with people who are doing the same.
             </p>
-            <p>
-              Workshops, founder conversations, community events, and funding guidance make it easier to move from a
-              first problem to a real prototype.
-            </p>
-            <p className="font-medium text-foreground">
+            <p className="font-medium text-pretty text-foreground">
               Most of all, it is a community of students serious about building useful things.
             </p>
           </div>
@@ -555,6 +582,21 @@ function ProgramOverview() {
           </div>
         </Reveal>
       </div>
+
+      <Reveal className="mt-12 md:mt-16">
+        <h3 className="font-serif text-2xl font-medium text-foreground">What you can take part in</h3>
+        <dl className="mt-6 grid border-t border-border sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4">
+          {OFFERINGS.map((offering) => (
+            <div
+              key={offering.name}
+              className="border-b border-border py-5 last:border-b-0 sm:nth-3:border-b-0 lg:border-b-0 lg:pb-0"
+            >
+              <dt className="font-semibold text-foreground">{offering.name}</dt>
+              <dd className="mt-1.5 leading-relaxed text-muted-foreground">{offering.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
     </SectionShell>
   );
 }
@@ -563,14 +605,19 @@ function ProgramOverview() {
 
 function WhoShouldApply() {
   const dont = ["a finished product", "a technical co-founder", "prior experience", "a perfect idea"];
-  const need = ["an idea you can't shake", "a problem you care about", "the will to build", "to be an NYP student"];
+  const need = [
+    "an idea, or the curiosity to find one",
+    "a problem you care about",
+    "the will to build",
+    "to be an NYP student",
+  ];
 
   return (
     <SectionShell id="who" className="bg-muted">
       <Reveal className="max-w-2xl">
         <SectionHeading eyebrow="Who it's for">You don't have to be a “startup person.”</SectionHeading>
         <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          You just need an idea you can't stop thinking about, and the will to build it. The rest, we'll figure out
+          Bring an idea you can't stop thinking about, or the curiosity to find one. The rest, we'll figure out
           together.
         </p>
       </Reveal>
@@ -687,7 +734,9 @@ function StartupLogo({
         alt={name ? `${name} logo` : ""}
         className={cn(
           "size-full",
-          bleed ? "object-cover" : cn("rounded-lg", cover ? "object-cover" : "object-contain"),
+          bleed && "object-cover",
+          !bleed && "rounded-lg",
+          !bleed && (cover ? "aspect-square w-auto object-cover" : "object-contain"),
         )}
       />
     </span>
@@ -696,7 +745,7 @@ function StartupLogo({
 
 function StartupLogoGrid({ className }: { className?: string }) {
   return (
-    <ul className={cn("grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-5 sm:justify-items-start", className)}>
+    <ul className={cn("grid grid-cols-3 gap-3 sm:grid-cols-5", className)}>
       {STARTUP_LOGOS.map((logo) => (
         <li key={logo.name}>
           <a
@@ -704,14 +753,14 @@ function StartupLogoGrid({ className }: { className?: string }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`Visit ${logo.name}`}
-            className="block w-fit rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
+            className="block rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
           >
             <StartupLogo
               name={logo.name}
               src={logo.src}
               cover={logo.cover}
               bleed={logo.bleed}
-              className="size-14 md:size-16"
+              className={cn("aspect-square size-auto w-full sm:aspect-auto sm:h-20", !logo.bleed && "p-1.5")}
             />
           </a>
         </li>
@@ -864,7 +913,7 @@ function StackedStartups({ className }: { className?: string }) {
                 </div>
                 <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{s.blurb}</p>
                 <p className="mt-3 text-sm font-semibold text-brand-strong">{s.metric}</p>
-                {s.isMilestone && <StartupLogoGrid className="mt-6 max-w-md" />}
+                {s.isMilestone && <StartupLogoGrid className="mt-6 max-w-xl" />}
               </div>
               {s.url && (
                 <CtaLink href={s.url} external variant="secondary" arrow className="shrink-0 sm:self-center">
@@ -882,7 +931,7 @@ function StackedStartups({ className }: { className?: string }) {
 // The server renders both layouts and CSS shows one, so the page never changes height after it loads.
 function StartupsShowcase() {
   return (
-    <section id="startups">
+    <section id="startups" className="pinned:-scroll-mt-14">
       <PinnedStartups className="hidden pinned:block" />
       <StackedStartups className="pinned:hidden" />
     </section>
@@ -899,10 +948,7 @@ function Faq() {
           <SectionHeading eyebrow="Questions">Good questions.</SectionHeading>
           <p className="mt-5 leading-relaxed text-muted-foreground">
             Still unsure about something?{" "}
-            <a
-              href={CONTACT_URL}
-              className="rounded-sm font-medium text-brand-strong underline underline-offset-4 hover:text-foreground"
-            >
+            <a href={CONTACT_URL} className={TEXT_LINK}>
               Reach out
             </a>
             . We would rather you ask than leave an idea unexplored.
@@ -915,6 +961,15 @@ function Faq() {
               {FAQS.map((f, i) => (
                 <AccordionItem key={i} value={`faq-${i}`} question={f.q}>
                   {f.a}
+                  {f.contact && (
+                    <>
+                      {" "}
+                      <a href={CONTACT_URL} className={TEXT_LINK}>
+                        {f.contact}
+                      </a>
+                      .
+                    </>
+                  )}
                 </AccordionItem>
               ))}
             </Accordion>

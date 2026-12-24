@@ -137,7 +137,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 3.5rem; /* The navigation bar's height once the page has scrolled. */
   }
   :focus-visible {
     outline: 2px solid var(--ring);
