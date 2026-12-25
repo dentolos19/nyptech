@@ -41,6 +41,7 @@ Production cut over on December 20, 2026:
 - Losing `ALCHEMY_PASSWORD` loses access to the state's encrypted values. The app stores none today.
 - When the app first needs a secret, add an Infisical project and the provider as in Pennywise, list the key in `.env.template`, add OIDC to the workflow, and supersede this decision.
 - Rolling back means redeploying `83ce064` with the `cf` CLI, which recreates the `nyptech` Worker, and moving the domain back.
+- On December 25, 2026, the production Worker was renamed in place from `nyptech-app` to `nyptech`, because the app's main resources share its plain name. Cloudflare kept the Worker's ID, domains, and data. Mentions of `nyptech-app` in earlier text use the old name.
 
 ### References
 

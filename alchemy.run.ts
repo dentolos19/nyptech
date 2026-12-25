@@ -16,9 +16,9 @@ const securityContact = "mailto:nyptechnopreneurs@gmail.com";
 const securityExpires = "2027-12-20T00:00:00Z";
 
 /**
- * Derives every resource name from `workerName`: the app Worker is `nyptech-app`. Every stage other than production
- * appends its own name, so `nyptech-app` becomes `nyptech-app-staging`. Names only allow lowercase letters, digits,
- * and hyphens, so `dev_dennise` becomes `dev-dennise`.
+ * Derives every resource name from `workerName`: the app Worker is `nyptech`. Every other stage appends its own name,
+ * so `nyptech` becomes `nyptech-staging`. Names only allow lowercase letters, digits, and hyphens, so `dev_dennise`
+ * becomes `dev-dennise`.
  */
 const names = Effect.gen(function* () {
   const { stage } = yield* Stack;
@@ -37,7 +37,7 @@ export const App = Cloudflare.Website.Vite(
     const production = stage === productionStage;
     return {
       // A new Worker that replaces the `nyptech` Worker deployed before Alchemy. See decision 0003.
-      name: name("app"),
+      name: name(),
       main: "./src/server.ts",
       // The date turns on `nodejs_compat`, which TanStack Start needs, so the app sets no flags.
       compatibility: { date: "2026-10-01" },
