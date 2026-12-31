@@ -1,59 +1,41 @@
-<img alt="NYP Technopreneurship" src="banner.png">
+<img alt="NYPTech" src="docs/banner.png">
+
+[![Website: nyptech.club](https://img.shields.io/badge/Website-nyptech.club-c2540a?style=flat-square)](https://nyptech.club)
 
 ---
 
-NYPTech is the public website of NYP Technopreneurship, the student-led entrepreneurship community at Nanyang Polytechnic, at [nyptech.club](https://nyptech.club). It introduces the club to students, showcases startups from its community, and points them to the interest form and its social channels.
+NYPTech is the website of NYP Technopreneurship, the student-led entrepreneurship club at Nanyang Polytechnic. It introduces the club, showcases its startups, and helps students join.
+
+<img alt="The NYPTech home page" src="docs/demo.png">
 
 ## Features
 
-- **Hero**: A headline with calls to action to register interest or browse the startups.
-- **Program Overview**: Workshops, founder conversations, community events, and funding guidance.
-- **Who Should Apply**: The student personas the club serves and what applicants do not need.
-- **Startups Showcase**: Community startups with descriptions and links, pinned and animated on wide screens.
-- **Success Stories**: Short stories from community startups.
-- **FAQ**: Common questions in an accordion.
-- **Contact**: The interest form, email, and links to Instagram, LinkedIn, Discord, and Telegram.
+- **Program**: See the workshops, founder talks, and funding guidance.
+- **Startups**: Browse startups and success stories from the community.
+- **Who Should Apply**: Check who the club is for.
+- **Contact**: Register interest, or reach the club on its social channels.
 
-## Tech Stack
+## Development
 
-- [TanStack Start](https://tanstack.com/start/latest) with [React](https://react.dev) for routing and server rendering.
-- [Cloudflare Workers](https://developers.cloudflare.com/workers/) for hosting.
-- [Alchemy](https://alchemy.run) for declaring and deploying the Worker.
-- [shadcn/ui](https://ui.shadcn.com) on [Base UI](https://base-ui.com) with [Tailwind CSS](https://tailwindcss.com) for the interface.
-- [Motion](https://motion.dev) for entrance and scroll-driven animations.
-- [Bun](https://bun.sh) for packages, linting, formatting, type checking, and tests.
-
-## Getting Started
-
-### Prerequisites
+You need:
 
 - [Bun](https://bun.sh) 1.5 or newer
 - [Node.js](https://nodejs.org) 22.23 or newer
 - [Just](https://just.systems)
 
-### Setup
+```sh
+just setup
+just start
+```
 
-1. Run `just setup` to install packages.
-
-   ```sh
-   just setup
-   ```
-
-2. Run `just start` and open http://localhost:3000.
-
-   ```sh
-   just start
-   ```
+Then open http://localhost:3000.
 
 ## Documentation
 
-- [Agent Instructions](AGENTS.md)
-- [Product Specifications](PRODUCT.md)
-- [Design System](DESIGN.md)
-- [Documentation Guidelines](docs/README.md)
 - [Local Development](docs/guides/development.md)
 - [Deployment](docs/guides/deployment.md)
 - [Security Checks](docs/guides/security-checks.md)
+- [Agent Instructions](AGENTS.md)
 
 ## License
 
